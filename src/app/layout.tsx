@@ -3,6 +3,7 @@ import "./globals.css";
 import SkipToContent from "@/components/SkipToContent";
 import ClientWidgets from "@/components/ClientWidgets";
 import MotionProvider from "@/components/MotionProvider";
+import ScrollProgress from "@/components/ScrollProgress";
 import { siteConfig } from "@/config/site";
 import localFont from "next/font/local";
 import GoogleAnalyticsWrapper from "@/components/GoogleAnalyticsWrapper";
@@ -193,6 +194,7 @@ export default async function RootLayout({
       </head>
       <body className={`${inter.variable} ${sora.variable} ${instrumentSerif.variable} antialiased relative`}>
         <MotionProvider>
+          <ScrollProgress />
           <SkipToContent />
           <div id="site-content" tabIndex={-1}>
             {children}

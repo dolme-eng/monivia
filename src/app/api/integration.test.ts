@@ -102,28 +102,27 @@ describe('/api/loan', () => {
     const req = makeRequest('/api/loan', validLoan);
     const { POST } = await import('@/app/api/loan/route');
     const res = await POST(req);
-    expect(res.status).toBe(403);
+    expect(res?.status).toBe(403);
   });
 
   it('rejects invalid codiceFiscale', async () => {
     const req = makeRequest('/api/loan', { ...validLoan, codiceFiscale: 'INVALID' }, csrfToken);
     const { POST } = await import('@/app/api/loan/route');
     const res = await POST(req);
-    expect(res.status).toBe(400);
+    expect(res?.status).toBe(400);
   });
 
   it('rejects privacy=false', async () => {
     const req = makeRequest('/api/loan', { ...validLoan, privacy: false }, csrfToken);
     const { POST } = await import('@/app/api/loan/route');
     const res = await POST(req);
-    expect(res.status).toBe(400);
+    expect(res?.status).toBe(400);
   });
-
   it('blocks honeypot', async () => {
     const req = makeRequest('/api/loan', { ...validLoan, website: 'spam' }, csrfToken);
     const { POST } = await import('@/app/api/loan/route');
     const res = await POST(req);
-    const json = await res.json();
+    const json = await res!.json();
     expect(json.success).toBe(true);
   });
 
@@ -131,7 +130,7 @@ describe('/api/loan', () => {
     const req = makeRequest('/api/loan', validLoan, csrfToken);
     const { POST } = await import('@/app/api/loan/route');
     const res = await POST(req);
-    const json = await res.json();
+    const json = await res!.json();
     expect(json.success).toBe(true);
     expect(json.practiceId).toMatch(/^PD-/);
   });

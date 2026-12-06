@@ -43,6 +43,7 @@
    ============================================================ */
 @layer base {
   html {
+    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -87,6 +88,7 @@
   }
 
   body :where(input, select, textarea, button, a) { min-width: 0; }
+  :focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
   * { scroll-margin-top: 96px; }
 }
 

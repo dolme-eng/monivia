@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import SimulatorHorizontal from '@/components/SimulatorHorizontal';
 import TrustBar from '@/components/TrustBar';
+import ValueTicker from '@/components/ValueTicker';
 import CreditAccessibility from '@/components/CreditAccessibility';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import VideoPromo from '@/components/VideoPromo';
@@ -101,6 +102,8 @@ export default function Home() {
       </section>
       
       <TrustBar />
+
+      <ValueTicker />
 
       <CreditAccessibility />
 

@@ -47,7 +47,7 @@ function AnimatedStat({ end, suffix = '' }: { end: number; suffix?: string }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {value.toLocaleString('it-IT', { useGrouping: false })}
+      {value.toLocaleString('it-IT')}
       {suffix}
     </span>
   );
@@ -82,6 +82,7 @@ const stats = [
     Icon: Star,
     iconBg: 'bg-secondary/15',
     iconColor: 'text-secondary',
+    static: true,
   },
 ];
 
@@ -131,7 +132,11 @@ export default function Stats() {
                 <stat.Icon size={24} aria-hidden />
               </div>
               <div className="font-display text-4xl font-bold text-white sm:text-5xl">
-                <AnimatedStat end={stat.num} suffix={stat.suffix} />
+                {'static' in stat && stat.static ? (
+                  <span className="tabular-nums">{stat.num}</span>
+                ) : (
+                  <AnimatedStat end={stat.num} suffix={stat.suffix} />
+                )}
               </div>
               <p className="mt-2 text-[11px] font-bold uppercase tracking-widest text-white/45 sm:text-xs">
                 {stat.label}
