@@ -128,6 +128,7 @@ export default function Footer() {
 									<li key={link.name}>
 										<Link
 											href={link.href}
+											prefetch={false}
 											className="group flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-secondary"
 										>
 											<span
@@ -151,6 +152,7 @@ export default function Footer() {
 									<li key={link.name}>
 										<Link
 											href={link.href}
+											prefetch={false}
 											className="group flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-secondary"
 										>
 											<span
