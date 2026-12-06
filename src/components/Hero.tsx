@@ -149,7 +149,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="animate-float absolute -left-10 -top-12 z-20 rounded-2xl border border-white/10 bg-ink-800/80 p-5 text-white shadow-[0_24px_60px_-16px_rgba(5,13,26,0.6)] backdrop-blur-xl">
+            <div className="animate-float absolute -left-6 -top-24 z-20 rounded-2xl border border-white/10 bg-ink-800/80 p-5 text-white shadow-[0_24px_60px_-16px_rgba(5,13,26,0.6)] backdrop-blur-xl sm:-left-10">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Rata da</p>
               <p className="mt-1 font-display text-3xl font-bold">
                 180,28<span className="text-secondary">€</span>
@@ -157,7 +157,7 @@ export default function Hero() {
               <p className="text-[11px] text-white/45">esempio 10.000€ · 60 mesi</p>
             </div>
 
-            <div className="animate-float-slow absolute -bottom-8 right-2 z-20 rounded-2xl border border-white/10 bg-ink-800/80 p-5 text-white shadow-[0_24px_60px_-16px_rgba(5,13,26,0.6)] backdrop-blur-xl">
+            <div className="animate-float-slow absolute -bottom-16 left-6 z-20 rounded-2xl border border-white/10 bg-ink-800/80 p-5 text-white shadow-[0_24px_60px_-16px_rgba(5,13,26,0.6)] backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/15 text-secondary">
                   <Clock size={20} aria-hidden />
