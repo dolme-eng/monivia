@@ -41,7 +41,7 @@ export default function LegalDocument({ updatedAt, sections }: LegalDocumentProp
           className="mb-6 overflow-x-auto scrollbar-hide lg:hidden"
           aria-label="Indice del documento (mobile)"
         >
-          <p className="mb-2 text-[10px] font-black uppercase tracking-[0.24em] text-secondary">Indice</p>
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-secondary">Indice</p>
           <TocLinks sections={sections} className="flex gap-2" />
         </nav>
 
@@ -50,11 +50,11 @@ export default function LegalDocument({ updatedAt, sections }: LegalDocumentProp
             className="surface-card top-28 hidden h-fit p-4 lg:sticky lg:block lg:p-5"
             aria-label="Indice del documento"
           >
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-secondary">Indice</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-secondary">Indice</p>
             <TocLinks sections={sections} className="mt-4 space-y-2" />
             <Link
               href="/#richiedi"
-              className="mt-6 block rounded-lg bg-secondary px-4 py-3 text-center text-[10px] font-black uppercase tracking-widest text-primary transition-colors hover:bg-cyan-500"
+              className="mt-6 block rounded-lg bg-secondary px-4 py-3 text-center text-[10px] font-bold uppercase tracking-widest text-primary transition-colors hover:bg-cyan-500"
             >
               Torna alla richiesta
             </Link>
@@ -65,19 +65,19 @@ export default function LegalDocument({ updatedAt, sections }: LegalDocumentProp
             className="surface-card prose prose-slate max-w-none p-6 prose-lg sm:p-8 lg:p-10"
           >
             {updatedAt && (
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-secondary not-prose">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-secondary not-prose">
                 Ultimo aggiornamento: {updatedAt}
               </p>
             )}
             {sections.map((section, index) => (
               <section key={section.id} id={section.id} className={`scroll-mt-28 not-prose ${index > 0 ? 'mt-10' : 'mt-6'}`}>
-                <h2 className="text-xl font-black text-primary">{section.title}</h2>
+                <h2 className="text-xl font-bold text-primary">{section.title}</h2>
                 <div className="mt-4 text-base leading-7 text-slate-600">{section.content}</div>
               </section>
             ))}
             <Link
               href="/#richiedi"
-              className="not-prose mt-10 inline-flex rounded-lg bg-secondary px-5 py-3 text-[10px] font-black uppercase tracking-widest text-primary lg:hidden"
+              className="not-prose mt-10 inline-flex rounded-lg bg-secondary px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-primary lg:hidden"
             >
               Torna alla richiesta
             </Link>

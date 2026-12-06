@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Consolidamento debiti o riprovvidentazione? Scopri le differenze, i costi e quale soluzione è più adatta a te.',
   path: '/confronto/consolidamento-vs-riprovvidentazione',
   keywords: ['consolidamento o riprovvidentazione', 'differenze consolidamento', 'unire prestiti'],
-  image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200',
+  image: '/assets/img_calc.webp',
 });
 
 const articleJsonLd = {
@@ -26,7 +26,7 @@ const articleJsonLd = {
     url: 'https://www.monivia.it',
   },
   url: 'https://www.monivia.it/confronto/consolidamento-vs-riprovvidentazione',
-  image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200',
+  image: '/assets/img_calc.webp',
   datePublished: '2026-01-15',
   dateModified: '2026-08-15',
 };

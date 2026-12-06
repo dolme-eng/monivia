@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import LoanCalculatorFull from '@/components/LoanCalculatorFull';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -24,11 +26,15 @@ export default function CalcolaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <Navbar />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-primary/80 to-secondary/60 pt-32 pb-12">
-        <div className="pointer-events-none absolute inset-0 bg-[url('/assets/grid.svg')] opacity-10 [mask-image:linear-gradient(to_bottom,white,transparent)]" />
+      <section className="grain relative overflow-hidden bg-primary-deep pb-16 pt-36">
+        <div className="aurora aurora-cyan -left-20 top-0 h-80 w-80 opacity-40" aria-hidden />
+        <div className="aurora aurora-indigo -right-20 bottom-0 h-80 w-80 opacity-30" aria-hidden />
+        <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-30" aria-hidden />
         <div className="container relative mx-auto max-w-4xl px-4 text-center">
-          <h1 className="text-4xl font-black tracking-tight text-white sm:text-[2.75rem] md:text-5xl">
+          <div className="badge-dark mb-5 inline-flex">Simulazione gratuita</div>
+          <h1 className="text-section-title text-balance text-white">
             Calcola la tua rata
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">
@@ -62,7 +68,7 @@ export default function CalcolaPage() {
       {/* Pagine correlate */}
       <section className="border-t border-slate-100 bg-white py-16">
         <div className="container mx-auto max-w-4xl px-4">
-          <h2 className="text-xl font-black text-slate-900">Pagine correlate</h2>
+          <h2 className="text-xl font-bold text-slate-900">Pagine correlate</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Link href="/tariffe" className="group rounded-xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-secondary">Tariffe e condizioni</h3>
@@ -79,6 +85,7 @@ export default function CalcolaPage() {
           </div>
         </div>
       </section>
+      <Footer />
     </>
   );
 }

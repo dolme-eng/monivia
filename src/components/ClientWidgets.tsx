@@ -10,12 +10,12 @@ const StickyConversionBar = dynamic(() => import('@/components/StickyConversionB
 
 export default function ClientWidgets() {
   return (
-    <>
+    <aside aria-label="Assistenza e azioni rapide">
       <CookieBanner />
       <StickyConversionBar />
       <WhatsAppButton />
       <BackToTop />
       <ExitIntentModal />
-    </>
+    </aside>
   );
 }

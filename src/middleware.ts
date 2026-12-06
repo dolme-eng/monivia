@@ -28,9 +28,9 @@ function buildCSP(nonce: string): string {
   const directives = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: blob: https://www.google-analytics.com https://images.unsplash.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    "img-src 'self' data: blob: https://www.google-analytics.com",
     "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://analytics.google.com",
     "manifest-src 'self' https://vercel.com",
     "media-src 'self' blob:",

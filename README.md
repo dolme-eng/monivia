@@ -10,8 +10,9 @@ Plateforme de prêt en ligne moderne et sécurisée, construite avec Next.js 16,
 - **Sécurité renforcée** : honeypot, rate limiting, validation Zod
 - **SEO optimisé** : metadata dynamique, OpenGraph, JSON-LD
 - **Email automation** : notifications et auto-réponses
-- **Design responsive** : mobile-first avec animations Framer Motion
-- **Accessibilité** : ARIA labels, skip links, keyboard navigation
+- **Design responsive premium** : direction éditoriale, images WebP locales et animations Framer Motion
+- **Typographies auto-hébergées** : Inter, Sora et Instrument Serif, sans dépendance Google Fonts
+- **Accessibilité** : ARIA labels, skip links, navigation clavier, contrastes WCAG et mode mouvement réduit
 
 ## 🛠 Stack Technique
 

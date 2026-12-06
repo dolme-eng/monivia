@@ -55,3 +55,7 @@ dev.db
 .idea/
 *.iml
 untitled/
+
+# playwright artifacts
+playwright-report/
+test-results/

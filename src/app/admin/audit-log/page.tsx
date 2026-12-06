@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Shield, ArrowRight } from 'lucide-react';
 
 type AuditLog = {
   id: string;
@@ -40,13 +39,14 @@ export default function AdminAuditLogPage() {
   }, []);
 
   useEffect(() => {
-    fetchLogs();
+    const timer = window.setTimeout(() => void fetchLogs(), 0);
+    return () => window.clearTimeout(timer);
   }, [fetchLogs]);
 
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-black text-primary">Audit Log</h1>
+        <h1 className="text-2xl font-bold text-primary">Audit Log</h1>
         <p className="text-sm text-slate-500">{pagination.total} azioni registrate</p>
       </div>
 
@@ -55,7 +55,7 @@ export default function AdminAuditLogPage() {
       ) : logs.length === 0 ? (
         <div className="py-12 text-center text-slate-400">Nessuna azione registrata</div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-100 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-100 bg-slate-50">
               <tr>

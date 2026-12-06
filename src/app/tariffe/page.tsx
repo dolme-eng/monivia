@@ -3,6 +3,8 @@ import { ArrowRight, Info, HelpCircle } from 'lucide-react';
 import { loanProducts, loanSlugs } from '@/config/loans';
 import { calculateLoan } from '@/utils/finance';
 import TariffTable from '@/components/TariffTable';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -155,11 +157,15 @@ export default function TariffePage() {
           }),
         }}
       />
+      <Navbar />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-secondary/80 to-primary/80 pt-32 pb-16">
-        <div className="pointer-events-none absolute inset-0 bg-[url('/assets/grid.svg')] opacity-10 [mask-image:linear-gradient(to_bottom,white,transparent)]" />
+      <section className="grain relative overflow-hidden bg-primary-deep pb-20 pt-36">
+        <div className="aurora aurora-cyan -left-20 top-0 h-80 w-80 opacity-35" aria-hidden />
+        <div className="aurora aurora-indigo -right-20 bottom-0 h-80 w-80 opacity-30" aria-hidden />
+        <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-30" aria-hidden />
         <div className="container relative mx-auto max-w-6xl px-4 text-center">
-          <h1 className="text-4xl font-black tracking-tight text-white sm:text-[2.75rem] md:text-5xl">
+          <div className="badge-dark mb-5 inline-flex">Trasparenza</div>
+          <h1 className="text-section-title text-balance text-white">
             Tariffe e condizioni
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">
@@ -178,7 +184,7 @@ export default function TariffePage() {
       {/* Example cards */}
       <section className="bg-slate-50 py-16">
         <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-black tracking-tight text-slate-900">Esempi pratici</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Esempi pratici</h2>
           <p className="mt-2 text-slate-500">Calcoli basati su 30.000€ rimborsati in 48 mesi con assicurazione.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {loanSlugs.map((slug) => {
@@ -191,13 +197,13 @@ export default function TariffePage() {
                   <div className="mt-4 grid grid-cols-2 gap-3">
                     <div>
                       <p className="text-xs text-slate-400">Rata mensile</p>
-                      <p className="text-lg font-black text-primary">
+                      <p className="text-lg font-bold text-primary">
                         {ex.monthly.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€
                       </p>
                     </div>
                     <div>
                       <p className="text-xs text-slate-400">Totale rimborsato</p>
-                      <p className="text-lg font-black text-slate-900">
+                      <p className="text-lg font-bold text-slate-900">
                         {ex.totalDue.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€
                       </p>
                     </div>
@@ -250,23 +256,24 @@ export default function TariffePage() {
       {/* Pagine correlate */}
       <section className="border-t border-slate-100 bg-slate-50 py-16">
         <div className="container mx-auto max-w-6xl px-4">
-          <h2 className="text-xl font-black text-slate-900">Pagine correlate</h2>
+          <h2 className="text-xl font-bold text-slate-900">Pagine correlate</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Link href="/calcola" className="group rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
+            <Link href="/calcola" className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-secondary">Calcola la tua rata</h3>
               <p className="mt-2 text-xs text-slate-400">Simulatore gratuito per calcolare rata mensile e costo totale.</p>
             </Link>
-            <Link href="/prestito-online" className="group rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
+            <Link href="/prestito-online" className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-secondary">Prestito Online</h3>
               <p className="mt-2 text-xs text-slate-400">Richiedi un prestito online in 5 minuti, risposta in 48 ore.</p>
             </Link>
-            <Link href="/faq" className="group rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
+            <Link href="/faq" className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md">
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-secondary">Domande frequenti</h3>
               <p className="mt-2 text-xs text-slate-400">Risposte a tutti i dubbi su requisiti, costi e tempi.</p>
             </Link>
           </div>
         </div>
       </section>
+      <Footer />
     </>
   );
 }

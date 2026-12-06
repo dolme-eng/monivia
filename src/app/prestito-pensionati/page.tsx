@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Prestito pensionati over 60. Condizioni speciali, tasso fisso, rimborso flessibile.',
   path: '/prestito-pensionati',
   keywords: ['prestito pensionati', 'prestito over 60', 'finanziamento pensionati'],
-  image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200',
+  image: '/assets/img_advisor.webp',
 });
 
 const faqJsonLd = {

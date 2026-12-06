@@ -61,8 +61,9 @@ export default function CreditAccessibility() {
             <FileCheck2 size={13} />
             Per ogni profilo
           </div>
-          <h2 className="section-heading">
-            Un percorso chiaro<br className="hidden sm:block" /> per profili diversi.
+          <h2 className="section-heading text-balance">
+            Un percorso chiaro<br className="hidden sm:block" /> per{' '}
+            <span className="font-serif-accent text-gradient">profili diversi</span>.
           </h2>
           <p className="section-copy mt-4 mx-auto max-w-xl">
             Monivia aiuta a capire quale soluzione di credito può essere più adatta,
@@ -79,16 +80,16 @@ export default function CreditAccessibility() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className={`surface-card p-6 transition-all duration-300 hover:-translate-y-1 ${profile.hoverBorder} sm:p-7`}
+              className={`surface-card card-lift p-6 ${profile.hoverBorder} sm:p-7`}
             >
-              <div className={`mb-5 inline-flex h-14 w-14 items-center justify-center rounded-lg ${profile.iconBg} ${profile.iconText}`}>
-                <profile.icon size={26} />
+              <div className={`mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl ${profile.iconBg} ${profile.iconText}`}>
+                <profile.icon size={25} />
               </div>
-              <h3 className="text-lg font-black leading-tight text-primary">{profile.title}</h3>
+              <h3 className="font-display text-lg font-bold leading-tight text-primary">{profile.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-500">{profile.desc}</p>
               <Link
                 href={profile.link}
-                className={`mt-5 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest transition-colors ${profile.linkColor}`}
+                className={`mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest transition-colors ${profile.linkColor}`}
               >
                 Scopri
                 <ArrowRight size={13} />

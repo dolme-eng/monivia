@@ -32,7 +32,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Guida',
     date: '2025-08-10',
     readTime: 4,
-    ogImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200',
+    ogImage: '/assets/img_payment.webp',
     content: `
       <h2>Come funziona il prestito online con Monivia</h2>
       <p>Richiedere un prestito con Monivia è semplice, veloce e completamente online. Non devi recarti in filiale: tutto il processo avviene dal tuo computer o smartphone.</p>
@@ -75,7 +75,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Finanze',
     date: '2025-08-05',
     readTime: 5,
-    ogImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200',
+    ogImage: '/assets/img_calc.webp',
     content: `
       <h2>Cos'è il TAN</h2>
       <p>Il <strong>TAN (Tasso Annuo Nominale)</strong> è il tasso di interesse puro applicato al prestito. Indica la percentuale di interessi che paghi sul capitale preso in prestito, senza considerare i costi accessori come l'assicurazione o le spese di gestione.</p>
@@ -101,7 +101,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Consigli',
     date: '2025-07-28',
     readTime: 5,
-    ogImage: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200',
+    ogImage: '/assets/img_savings.webp',
     content: `
       <h2>Cos'è il consolidamento debiti</h2>
       <p>Il consolidamento debiti è un finanziamento che permette di <strong>raggruppare tutti i prestiti esistenti</strong> in un'unica rata mensile. Invece di gestire più rate con diversi importi e scadenze, ne paghi una sola, spesso più bassa della somma delle precedenti.</p>
@@ -138,7 +138,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Confronto',
     date: '2025-07-20',
     readTime: 4,
-    ogImage: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200',
+    ogImage: '/assets/img_car.webp',
     content: `
       <h2>Prestito personale</h2>
       <p>Il prestito personale è la soluzione più flessibile. Puoi usarlo per qualsiasi scopo: ristrutturare casa, partire in vacanza, coprire una spesa imprevista, o semplicemente avere una riserva di liquidità.</p>
@@ -171,7 +171,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Errori',
     date: '2025-07-15',
     readTime: 4,
-    ogImage: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200',
+    ogImage: '/assets/img_signing.webp',
     content: `
       <h2>Errore 1: Confrontare solo il TAN</h2>
       <p>Molti confrontano solo il TAN tra le diverse offerte, ma il <strong>TAEG</strong> è l'indicatore più affidabile perché include tutti i costi: interessi, spese, assicurazione. Un TAN basso con costi nascosti può rivelarsi più caro.</p>
@@ -199,7 +199,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Simulatore',
     date: '2025-07-10',
     readTime: 3,
-    ogImage: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200',
+    ogImage: '/assets/img_calc.webp',
     content: `
       <h2>Perché simulare la rata</h2>
       <p>Prima di richiedere un prestito, è fondamentale capire quanto pagherai ogni mese. Il simulatore Monivia ti aiuta a visualizzare l'impatto del finanziamento sul tuo budget mensile.</p>
@@ -232,7 +232,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Guida',
     date: '2025-09-01',
     readTime: 7,
-    ogImage: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200',
+    ogImage: '/assets/img_savings.webp',
     content: `
       <h2>Cos'è il prestito personale</h2>
       <p>Il prestito personale è un finanziamento a rate che ti permette di ottenere una somma di denaro da restituire in un periodo concordato. A differenza di altri prodotti finanziari, non richiede una finalità specifica: puoi usarlo per qualsiasi scopo.</p>
@@ -283,7 +283,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Guida',
     date: '2025-09-05',
     readTime: 6,
-    ogImage: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200',
+    ogImage: '/assets/img_car.webp',
     content: `
       <h2>Prestito auto: cos'è e come funziona</h2>
       <p>Il prestito auto è un finanziamento pensato specificamente per l'acquisto di un veicolo, nuovo o usato. Rispetto al prestito personale, offre spesso un <strong>TAN più basso</strong> perché l'acquisto dell'auto costituisce una garanzia indiretta.</p>
@@ -324,7 +324,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Consigli',
     date: '2025-09-10',
     readTime: 5,
-    ogImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
+    ogImage: '/assets/img_analytics.webp',
     content: `
       <h2>Perché la durata è importante</h2>
       <p>La durata del prestito determina due cose: l'importo della <strong>rata mensile</strong> e il <strong>costo totale degli interessi</strong>. Scegliere la durata giusta è fondamentale per bilanciare comfort mensile e risparmio complessivo.</p>
@@ -365,7 +365,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Guida',
     date: '2025-09-15',
     readTime: 6,
-    ogImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
+    ogImage: '/assets/img_analytics.webp',
     content: `
       <h2>Prestito per autonomi: è più difficile?</h2>
       <p>No. I lavoratori autonomi possono ottenere prestiti alle stesse condizioni dei dipendenti, con qualche differenza nella documentazione richiesta. Monivia valuta la solidità del reddito, non il tipo di contratto.</p>
@@ -401,7 +401,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Confronto',
     date: '2025-09-20',
     readTime: 6,
-    ogImage: 'https://images.unsplash.com/photo-1556742049-6726b3ff858f?w=1200',
+    ogImage: '/assets/img_payment.webp',
     content: `
       <h2>Prestito online: vantaggi</h2>
       <ul>
@@ -437,7 +437,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Confronto',
     date: '2025-09-25',
     readTime: 7,
-    ogImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
+    ogImage: '/assets/img_analytics.webp',
     content: `
       <h2>Cosa cercare in un prestito personale</h2>
       <p>Quando scegli un prestito personale, considera: <strong>TAN fisso</strong> (per prevedibilità), <strong>TAEG basso</strong> (per risparmiare), <strong>spese di istruttoria</strong> (ideali zero), e <strong>flessibilità</strong> (rimborso anticipato senza penali).</p>
@@ -480,7 +480,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Finanze',
     date: '2025-09-30',
     readTime: 5,
-    ogImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200',
+    ogImage: '/assets/img_calc.webp',
     content: `
       <h2>Cos'è il TAEG</h2>
       <p>Il <strong>TAEG (Tasso Annuo Effettivo Globale)</strong> rappresenta il costo reale del prestito. Include tutti gli oneri: interessi, spese di istruttoria, assicurazione, e qualsiasi altro costo correlato al finanziamento.</p>
@@ -522,7 +522,7 @@ export const blogArticles: BlogArticle[] = [
     category: 'Finanze',
     date: '2025-10-05',
     readTime: 5,
-    ogImage: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200',
+    ogImage: '/assets/img_calc.webp',
     content: `
       <h2>Cos'è un protesto</h2>
       <p>Un <strong>protesto</strong> è un atto formale che viene elevato quando un assegno, una cambiale o un titolo di credito viene rifiutato al pagamento. È registrato nell'Archivio protesti gestito dalla Camera di Commercio.</p>

@@ -16,7 +16,7 @@ export default function GraziePage() {
       <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100">
         <CheckCircle2 size={40} className="text-emerald-600" />
       </div>
-      <h1 className="text-3xl font-black text-primary sm:text-4xl">
+      <h1 className="text-3xl font-bold text-primary sm:text-4xl">
         Grazie!
       </h1>
       <p className="mt-4 text-lg text-slate-600">

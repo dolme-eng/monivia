@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Richiedi un prestito a Milano con Monivia. Tasso fisso, risposta in 48 ore, assistenza dedicata nella tua città.',
   path: '/prestiti-a-milano',
   keywords: ['prestito Milano', 'finanziamento Milano', 'prestito online Milano'],
-  image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200',
+  image: '/assets/city_milano.webp',
 });
 
 const localBusinessJsonLd = {

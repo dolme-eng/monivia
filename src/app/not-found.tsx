@@ -16,10 +16,10 @@ export default function NotFound() {
       <Navbar />
       <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-primary px-4 py-24 text-white">
         <div className="relative z-10 mx-auto max-w-lg text-center">
-          <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-[#0f1f35] text-secondary">
+          <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-ink-800 text-secondary">
             <FileQuestion size={48} />
           </div>
-          <h1 className="text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
             404
           </h1>
           <h2 className="mt-4 text-2xl font-bold">Pagina non trovata</h2>

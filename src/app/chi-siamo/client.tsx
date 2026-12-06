@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeInUp } from '@/lib/motion';
@@ -82,12 +84,13 @@ const timeline = [
 export default function ChiSiamoClient() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
+      <Navbar />
       <PageHeroSplit
         badge="Chi è Monivia"
         title="Chi siamo"
         description="Siamo un attore di primo piano nella concessione di crediti a privati e professionisti, con un approccio digitale, chiaro e orientato al cliente."
         chips={['Processo digitale', 'Trasparenza totale', 'Assistenza dedicata']}
-        imageSrc="/assets/about_hero_1.webp"
+        imageSrc="/assets/img_team.webp"
         imageAlt="Consulenza finanziaria Monivia"
         imageCaption={{
           label: 'Guida fintech',
@@ -100,12 +103,12 @@ export default function ChiSiamoClient() {
         <div className="site-container">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {stats.map((stat) => (
-              <motion.div key={stat.label} {...fadeInUp} className="surface-card p-6 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+              <motion.div key={stat.label} {...fadeInUp} className="surface-card card-lift p-6 text-center">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
                   <stat.Icon size={22} aria-hidden />
                 </div>
-                <p className="text-3xl font-black tracking-tight text-primary sm:text-4xl">{stat.value}</p>
-                <p className="mt-2 text-[10px] font-black uppercase tracking-[0.22em] text-slate-500">{stat.label}</p>
+                <p className="font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">{stat.value}</p>
+                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">{stat.label}</p>
               </motion.div>
             ))}
           </div>
@@ -123,8 +126,8 @@ export default function ChiSiamoClient() {
           <div className="grid gap-8 lg:grid-cols-2">
             <motion.div {...fadeInUp} className="surface-card p-6 sm:p-8 lg:p-10">
               <div className="badge inline-flex mb-5">La nostra missione</div>
-              <h2 className="text-2xl font-black tracking-tight text-primary sm:text-3xl lg:text-4xl">
-                Il nostro impegno per il tuo futuro
+              <h2 className="font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl lg:text-4xl">
+                Il nostro impegno per il <span className="font-serif-accent text-gradient">tuo futuro</span>
               </h2>
               <p className="section-copy mt-5">
                 Costituita come istituzione finanziaria, siamo oggi un punto di riferimento nel settore del
@@ -143,7 +146,7 @@ export default function ChiSiamoClient() {
                       <Award size={22} aria-hidden />
                     </div>
                     <div>
-                      <h3 className="text-base font-black text-primary">{item.title}</h3>
+                      <h3 className="text-base font-bold text-primary">{item.title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-slate-500">{item.desc}</p>
                     </div>
                   </div>
@@ -155,7 +158,7 @@ export default function ChiSiamoClient() {
               <motion.div {...fadeInUp} className="surface-card overflow-hidden p-3">
                 <div className="relative h-[260px] overflow-hidden rounded-lg sm:h-[320px]">
                   <Image
-                    src="/assets/about_hero_2.webp"
+                    src="/assets/img_office.webp"
                     alt="Team Monivia"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -169,12 +172,12 @@ export default function ChiSiamoClient() {
       </section>
 
       {/* Values */}
-      <section className="bg-slate-50 py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <div className="site-container">
           <div className="text-center">
             <div className="badge inline-flex mb-5">I nostri valori</div>
-            <h2 className="text-section-title font-black text-slate-900">Cosa ci guida</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-slate-500">
+            <h2 className="text-section-title text-slate-900">Cosa ci <span className="font-serif-accent text-gradient">guida</span></h2>
+            <p className="mx-auto mt-4 max-w-2xl text-slate-600">
               I principi alla base di ogni nostra decisione e di ogni interazione con i clienti.
             </p>
           </div>
@@ -190,7 +193,7 @@ export default function ChiSiamoClient() {
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
                   <value.icon size={26} aria-hidden />
                 </div>
-                <h3 className="text-lg font-black text-slate-900">{value.title}</h3>
+                <h3 className="text-lg font-bold text-slate-900">{value.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-500">{value.description}</p>
               </motion.div>
             ))}
@@ -203,14 +206,14 @@ export default function ChiSiamoClient() {
         <div className="site-container">
           <div className="text-center">
             <div className="badge inline-flex mb-5">La nostra storia</div>
-            <h2 className="text-section-title font-black text-slate-900">Il nostro percorso</h2>
+            <h2 className="text-section-title font-bold text-slate-900">Il nostro percorso</h2>
             <p className="mx-auto mt-4 max-w-2xl text-slate-500">
-              Dalla fondazione a oggi, un viaggio di crescita costante nell\'innovazione finanziaria.
+              Dalla fondazione a oggi, un viaggio di crescita costante nell&apos;innovazione finanziaria.
             </p>
           </div>
 
           <div className="relative mt-12">
-            <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-secondary/40 via-secondary/20 to-transparent sm:left-1/2" />
+            <div className="absolute left-4 top-0 h-full w-px bg-linear-to-b from-secondary/40 via-secondary/20 to-transparent sm:left-1/2" />
 
             {timeline.map((item, i) => (
               <motion.div
@@ -227,8 +230,8 @@ export default function ChiSiamoClient() {
                 </div>
                 <div className="ml-12 flex-1 sm:ml-0 sm:w-1/2 sm:pl-12">
                   <div className="surface-card p-5">
-                    <span className="text-xs font-black uppercase tracking-wider text-secondary">{item.year}</span>
-                    <h3 className="mt-2 text-lg font-black text-slate-900">{item.title}</h3>
+                    <span className="text-xs font-bold uppercase tracking-wider text-secondary">{item.year}</span>
+                    <h3 className="mt-2 text-lg font-bold text-slate-900">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-500">{item.description}</p>
                   </div>
                 </div>
@@ -239,10 +242,11 @@ export default function ChiSiamoClient() {
       </section>
 
       {/* CTA dark */}
-      <section className="bg-mesh-dark py-16 sm:py-20">
-        <div className="site-container text-center">
+      <section className="grain relative overflow-hidden bg-primary-deep py-16 sm:py-20">
+        <div className="aurora aurora-cyan -right-20 top-0 h-80 w-80 opacity-40" aria-hidden />
+        <div className="site-container relative z-10 text-center">
           <div className="badge-dark inline-flex mb-5">Inizia ora</div>
-          <h2 className="text-section-title font-black text-white">Pronto a iniziare?</h2>
+          <h2 className="text-section-title text-white">Pronto a <span className="font-serif-accent text-secondary">iniziare?</span></h2>
           <p className="mx-auto mt-4 max-w-xl text-white/65">
             Calcola la tua rata o invia una richiesta in pochi minuti, senza impegno.
           </p>
@@ -257,6 +261,7 @@ export default function ChiSiamoClient() {
           </div>
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

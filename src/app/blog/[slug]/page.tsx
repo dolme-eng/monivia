@@ -165,7 +165,7 @@ export default async function BlogArticlePage({ params }: Props) {
           <BlogCategoryBadge category={article.category} />
         </div>
 
-        <h1 className="mb-6 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        <h1 className="mb-6 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
           {article.title}
         </h1>
 
@@ -195,17 +195,17 @@ export default async function BlogArticlePage({ params }: Props) {
 
         {/* Articoli correlati */}
         <div className="mt-16">
-          <h2 className="text-xl font-black text-slate-900">Continua a leggere</h2>
+          <h2 className="text-xl font-bold text-slate-900">Continua a leggere</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {blogArticles
               .filter((a) => a.slug !== article.slug)
-              .sort((a, b) => (a.category === article.category ? -1 : 1))
+              .sort((a) => (a.category === article.category ? -1 : 1))
               .slice(0, 3)
               .map((related) => (
                 <Link
                   key={related.slug}
                   href={`/blog/${related.slug}`}
-                  className="group rounded-xl border border-slate-100 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md"
+                  className="group rounded-2xl border border-slate-200/70 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-md"
                 >
                   <BlogCategoryBadge category={related.category} />
                   <h3 className="mt-3 text-sm font-bold leading-snug text-slate-900 group-hover:text-secondary">
@@ -219,7 +219,7 @@ export default async function BlogArticlePage({ params }: Props) {
 
         <div
           className="prose prose-slate max-w-none mt-8
-            prose-headings:font-black prose-headings:text-slate-900
+            prose-headings:font-bold prose-headings:text-slate-900
             prose-h2:mt-10 prose-h2:text-2xl
             prose-h3:mt-8 prose-h3:text-lg
             prose-p:leading-relaxed prose-p:text-slate-600
@@ -229,7 +229,7 @@ export default async function BlogArticlePage({ params }: Props) {
         />
 
         <div className="mt-16 rounded-2xl bg-primary p-8 text-center text-white">
-          <h2 className="text-xl font-black">Hai domande?</h2>
+          <h2 className="text-xl font-bold">Hai domande?</h2>
           <p className="mt-2 text-white/60">La nostra squadra è pronta ad aiutarti.</p>
           <Link href="/contatti" className="btn-cyan mt-6 inline-flex">
             Contattaci

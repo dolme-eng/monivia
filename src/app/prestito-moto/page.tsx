@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Prestito per acquisto moto o scooter. Tasso fisso dal 1,8%, erogazione rapida.',
   path: '/prestito-moto',
   keywords: ['prestito moto', 'finanziamento moto', 'prestito scooter'],
-  image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200',
+  image: '/assets/img_moto.webp',
 });
 
 const faqJsonLd = {

@@ -26,32 +26,32 @@ export default function PageHero({
   const reducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-primary pt-24 pb-16 text-white sm:pt-28 sm:pb-20">
-      {/* Sfondo */}
+    <section className="grain relative overflow-hidden bg-primary-deep pb-20 pt-32 text-white sm:pb-24 sm:pt-36">
+      {/* Sfondo fotografico, aloni e trama condivisi con la homepage */}
       {variant === 'image' && imageSrc ? (
-        <>
-          <motion.div
-            className="absolute inset-0"
-            initial={reducedMotion ? false : { scale: 1.05, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.9, ease: 'easeOut' }}
-          >
-            <Image src={imageSrc} alt={imageAlt} fill priority className="object-cover opacity-15" />
-          </motion.div>
-          <div className="absolute inset-0 bg-linear-to-b from-primary/40 via-primary/75 to-primary" />
-        </>
-      ) : (
-        <div className="absolute inset-0 bg-primary" />
-      )}
+        <motion.div
+          className="absolute inset-0"
+          initial={reducedMotion ? false : { scale: 1.08, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: reducedMotion ? 0 : 1, ease: 'easeOut' }}
+          aria-hidden
+        >
+          <Image src={imageSrc} alt={imageAlt} fill priority sizes="100vw" className="object-cover opacity-25" />
+        </motion.div>
+      ) : null}
+      <div className="absolute inset-0 bg-linear-to-b from-primary-deep/65 via-primary/85 to-primary" aria-hidden />
+      <div className="aurora aurora-cyan -left-24 top-8 h-80 w-80 opacity-40" aria-hidden />
+      <div className="aurora aurora-indigo -right-24 bottom-0 h-80 w-80 opacity-30" aria-hidden />
+      <div className="dot-grid-dark absolute inset-0 opacity-25" aria-hidden />
 
       <div className="site-container relative z-10">
         <motion.div
           {...springIn}
           className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'}
         >
-          <div className="badge-dark inline-flex mb-5">{badge}</div>
-          <h1 className="text-section-title font-black tracking-tight text-white">{title}</h1>
-          <p className="section-copy mt-5 max-w-2xl text-white/75 mx-auto">{description}</p>
+          <div className="badge-dark inline-flex mb-6">{badge}</div>
+          <h1 className="text-section-title text-balance text-white">{title}</h1>
+          <p className={`section-copy mt-6 max-w-2xl text-white/70 ${centered ? 'mx-auto' : ''}`}>{description}</p>
         </motion.div>
       </div>
     </section>

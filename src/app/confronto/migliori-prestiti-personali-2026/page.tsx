@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Confronto dei migliori prestiti personali del 2026. TAN, TAEG, condizioni e recensioni a confronto.',
   path: '/confronto/migliori-prestiti-personali-2026',
   keywords: ['miglior prestito personale 2026', 'confronto prestiti personali', 'prestito personale migliore'],
-  image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
+  image: '/assets/img_analytics.webp',
 });
 
 const articleJsonLd = {
@@ -26,7 +26,7 @@ const articleJsonLd = {
     url: 'https://www.monivia.it',
   },
   url: 'https://www.monivia.it/confronto/migliori-prestiti-personali-2026',
-  image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
+  image: '/assets/img_analytics.webp',
   datePublished: '2026-01-15',
   dateModified: '2026-08-15',
 };

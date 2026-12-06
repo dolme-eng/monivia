@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monivia — Papier En-tête</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #fff;
+    color: #0f172a;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 0;
+    position: relative;
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    background: #0f172a;
+    height: 8mm;
+    width: 100%;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10mm 20mm 8mm 20mm;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+
+  .logo-icon {
+    width: 14mm;
+    height: 14mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-icon svg {
+    width: 14mm;
+    height: 14mm;
+  }
+
+  .logo-text {
+    font-size: 22pt;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+
+  .logo-text .mo { color: #0f172a; }
+  .logo-text .nivia { color: #06b6d4; }
+
+  .company-info {
+    text-align: right;
+    font-size: 7pt;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  .company-info .name {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 8pt;
+    margin-bottom: 1mm;
+  }
+
+  /* ===== CYAN ACCENT LINE ===== */
+  .accent-line {
+    height: 0.8mm;
+    background: linear-gradient(90deg, #06b6d4 0%, #06b6d4 40%, transparent 100%);
+    margin: 0 20mm;
+  }
+
+  /* ===== BODY CONTENT AREA ===== */
+  .body-area {
+    padding: 12mm 20mm;
+    min-height: 180mm;
+  }
+
+  .date-line {
+    text-align: right;
+    font-size: 9pt;
+    color: #64748b;
+    margin-bottom: 10mm;
+  }
+
+  .recipient {
+    font-size: 9.5pt;
+    line-height: 1.6;
+    margin-bottom: 10mm;
+    color: #334155;
+  }
+
+  .subject {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 0.5mm solid #e2e8f0;
+  }
+
+  .content {
+    font-size: 9.5pt;
+    line-height: 1.75;
+    color: #334155;
+  }
+
+  .content p {
+    margin-bottom: 5mm;
+  }
+
+  .signature {
+    margin-top: 15mm;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    color: #334155;
+  }
+
+  .signature .name {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .signature .title {
+    font-size: 8pt;
+    color: #64748b;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .footer-line {
+    height: 0.4mm;
+    background: #e2e8f0;
+    margin: 0 20mm;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4mm 20mm 6mm 20mm;
+    font-size: 6.5pt;
+    color: #94a3b8;
+  }
+
+  .footer-left {
+    display: flex;
+    gap: 6mm;
+  }
+
+  .footer-left span {
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+  }
+
+  .footer-right {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-right .monivia { color: #0f172a; }
+  .footer-right .banca { color: #06b6d4; }
+
+  /* ===== WATERMARK ===== */
+  .watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 72pt;
+    font-weight: 900;
+    letter-spacing: -4px;
+    color: rgba(6, 182, 212, 0.03);
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* ===== SIDE ACCENT ===== */
+  .side-accent {
+    position: absolute;
+    top: 25mm;
+    left: 0;
+    width: 1.5mm;
+    height: 60mm;
+    background: linear-gradient(180deg, #06b6d4 0%, rgba(6, 182, 212, 0) 100%);
+    border-radius: 0 1mm 1mm 0;
+  }
+
+  /* Print */
+  @media print {
+    body { margin: 0; }
+    .page { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top dark bar -->
+  <div class="top-bar"></div>
+
+  <!-- Side accent -->
+  <div class="side-accent"></div>
+
+  <!-- Watermark -->
+  <div class="watermark">MONIVIA</div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#0f172a"/>
+          <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+                fill="#06b6d4" font-family="Inter, sans-serif" font-weight="900" font-size="16">Mo</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="mo">MO</span><span class="nivia">NIVIA</span>
+      </div>
+    </div>
+    <div class="company-info">
+      <div class="name">Monivia S.r.l.</div>
+      P.IVA / C.F. 10984760583<br>
+      OAM n. A23741<br>
+      Via Savona, 15 — 20144 Milano (MI)<br>
+      www.monivia.it &nbsp;|&nbsp; info@monivia.it
+    </div>
+  </div>
+
+  <!-- Accent line -->
+  <div class="accent-line"></div>
+
+  <!-- Body -->
+  <div class="body-area">
+    <div class="date-line">Luglio 2026</div>
+
+    <div class="recipient">
+      <strong>Nome Cognome</strong><br>
+      Indirizzo<br>
+      CAP Città (Provincia)
+    </div>
+
+    <div class="subject">Oggetto: Titolo del documento</div>
+
+    <div class="content">
+      <p>Gentile Cliente,</p>
+      <p>
+        [Inserire qui il testo della lettera. Questo è un papier en-tête ufficiale
+        di Monivia S.r.l., utilizzabile per comunicazioni formali, contratti,
+        corrispondenza legale e documenti aziendali.]
+      </p>
+      <p>
+        [Il contenuto può essere personalizzato in base alle esigenze specifiche
+        della comunicazione.]
+      </p>
+    </div>
+
+    <div class="signature">
+      Cordiali saluti,<br><br>
+      <span class="name">Nome Cognome</span><br>
+      <span class="title">Ruolo / Posizione</span><br>
+      <span class="title">Monivia S.r.l.</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-left">
+        <span>Monivia S.r.l. — Via Savona, 15, Milano</span>
+        <span>P.IVA 10984760583</span>
+        <span>OAM n. A23741</span>
+      </div>
+      <div class="footer-right">
+        <span class="monivia">MONIVI</span><span class="banca">A</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { HelpCircle, Phone } from 'lucide-react';
 import { faqItems, FAQ_CATEGORIES, type FaqCategory } from '@/config/faq';
 import FaqAccordion from '@/components/FaqAccordion';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
 export default function FaqClient() {
   const [activeCategory, setActiveCategory] = useState<FaqCategory | 'Tutte'>('Tutte');
@@ -16,28 +18,27 @@ export default function FaqClient() {
 
   return (
     <>
+      <Navbar />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-primary pb-16 pt-32 text-white">
+      <section className="grain relative overflow-hidden bg-primary-deep pb-20 pt-36 text-white">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200"
+            src="/assets/img_support.webp"
             alt=""
             fill
             priority
-            className="object-cover opacity-10"
+            sizes="100vw"
+            className="object-cover opacity-20"
           />
         </div>
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-secondary/30 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-secondary/20 blur-3xl" />
-        </div>
+        <div className="absolute inset-0 bg-linear-to-b from-primary-deep/70 via-primary/85 to-primary" />
+        <div className="aurora aurora-cyan -right-20 top-0 h-80 w-80 opacity-35" aria-hidden />
+        <div className="aurora aurora-indigo -left-20 bottom-0 h-80 w-80 opacity-30" aria-hidden />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-          <p className="mb-4 text-xs font-black uppercase tracking-[0.25em] text-secondary">
-            Assistenza
-          </p>
-          <h1 className="text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+          <div className="badge-dark mb-5 inline-flex">Assistenza</div>
+          <h1 className="text-section-title text-balance">
             Domande{' '}
-            <span className="text-secondary">frequenti</span>
+            <span className="font-serif-accent text-gradient-pan">frequenti</span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-white/60">
             Trova le risposte alle domande più comuni sui nostri prestiti e servizi.
@@ -86,7 +87,7 @@ export default function FaqClient() {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-secondary/10 text-secondary">
             <HelpCircle size={24} />
           </div>
-          <h2 className="text-xl font-black text-slate-900">Non trovi la risposta?</h2>
+          <h2 className="text-xl font-bold text-slate-900">Non trovi la risposta?</h2>
           <p className="mt-2 text-sm text-slate-500">
             La nostra squadra è pronta ad aiutarti. Contattaci e ti risponderemo entro 48 ore.
           </p>
@@ -101,6 +102,7 @@ export default function FaqClient() {
           </div>
         </div>
       </main>
+      <Footer />
     </>
   );
 }

@@ -13,9 +13,7 @@ import { saveLoanPrefill } from '@/lib/loan-prefill';
 import { loanProducts, loanSlugs, type LoanSlug } from '@/config/loans';
 
 const MIN_AMOUNT = 5000;
-const MAX_AMOUNT = 1000000;
 const MIN_MONTHS = 12;
-const MAX_MONTHS = 360;
 
 function AnimatedNumber({ value }: { value: number }) {
   const spring = useSpring(value, { stiffness: 100, damping: 20 });
@@ -104,7 +102,7 @@ export default function LoanCalculatorFull() {
       monthlyEstimate: monthly,
       source: 'calculator',
     });
-    window.location.href = '/#richiedi';
+    window.location.assign('/#richiedi');
   };
 
   const handleShare = async () => {
@@ -127,7 +125,7 @@ export default function LoanCalculatorFull() {
     <div className="space-y-8">
       {/* Product selector */}
       <div>
-        <p className="mb-3 text-xs font-black uppercase tracking-wider text-slate-500">Tipo di prestito</p>
+        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Tipo di prestito</p>
         <div className="flex flex-wrap gap-2">
           {loanSlugs.map((slug) => {
             const p = loanProducts[slug];
@@ -157,7 +155,7 @@ export default function LoanCalculatorFull() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
           <div className="mb-4 flex items-start justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-slate-500">Importo</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Importo</p>
               <p className="mt-1 text-sm text-slate-500">Quanto ti serve?</p>
             </div>
             <div className="flex items-baseline gap-1">
@@ -169,10 +167,10 @@ export default function LoanCalculatorFull() {
                 step={1000}
                 onChange={handleAmountChange}
                 onBlur={handleAmountBlur}
-                className="w-24 bg-transparent text-right text-2xl font-black tabular-nums text-primary outline-none"
+                className="w-24 bg-transparent text-right text-2xl font-bold tabular-nums text-primary outline-none"
                 aria-label="Importo prestito in euro"
               />
-              <span className="text-lg font-black text-secondary">€</span>
+              <span className="text-lg font-bold text-secondary">€</span>
             </div>
           </div>
           <input
@@ -189,7 +187,7 @@ export default function LoanCalculatorFull() {
             className="w-full accent-secondary"
             aria-label="Importo prestito"
           />
-          <div className="mt-2 flex justify-between text-[10px] font-black text-slate-400">
+          <div className="mt-2 flex justify-between text-[10px] font-bold text-slate-400">
             <span>5.000€</span>
             <span>{maxAmt.toLocaleString('it-IT')}€</span>
           </div>
@@ -199,10 +197,10 @@ export default function LoanCalculatorFull() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
           <div className="mb-4 flex items-start justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-slate-500">Durata</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Durata</p>
               <p className="mt-1 text-sm text-slate-500">Adatta la rata</p>
             </div>
-            <p className="text-2xl font-black text-primary">
+            <p className="text-2xl font-bold text-primary">
               {months}
               <span className="ml-1 text-sm text-slate-400">mesi</span>
             </p>
@@ -217,7 +215,7 @@ export default function LoanCalculatorFull() {
             className="w-full accent-secondary"
             aria-label="Durata prestito"
           />
-          <div className="mt-2 flex justify-between text-[10px] font-black text-slate-400">
+          <div className="mt-2 flex justify-between text-[10px] font-bold text-slate-400">
             <span>12 mesi</span>
             <span>{maxMon} mesi</span>
           </div>
@@ -240,7 +238,7 @@ export default function LoanCalculatorFull() {
                 <ShieldCheck size={24} />
               </div>
               <div>
-                <p className="text-xs font-black uppercase tracking-wider text-slate-500">Assicurazione</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Assicurazione</p>
                 <p className="mt-1 text-sm font-bold text-primary">
                   {insurance ? 'Inclusa' : 'Non inclusa'}
                 </p>
@@ -261,33 +259,33 @@ export default function LoanCalculatorFull() {
         </button>
 
         {/* Result */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary to-primary/80 p-6 text-white">
+        <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-primary via-primary to-primary/80 p-6 text-white">
           <div className="absolute inset-0 bg-[url('/assets/grid.svg')] opacity-10" />
           <div className="relative flex h-full flex-col justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-wider text-white/40">Rata mensile stimata</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/40">Rata mensile stimata</p>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-4xl font-black tracking-tight">
+                <span className="text-4xl font-bold tracking-tight">
                   <AnimatedNumber value={monthly} />
                 </span>
-                <span className="text-xl font-black text-secondary">€</span>
+                <span className="text-xl font-bold text-secondary">€</span>
                 <span className="text-sm text-white/50">/mese</span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-wider text-white/40">TAN</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/40">TAN</p>
                   <p className="text-sm font-bold">{(tan * 100).toFixed(1)}%</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-wider text-white/40">TAEG indicativo</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/40">TAEG indicativo</p>
                   <p className="text-sm font-bold">{(taeg * 100).toFixed(1)}%</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-wider text-white/40">Totale rimborsato</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/40">Totale rimborsato</p>
                   <p className="text-sm font-bold">{totalDue.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-wider text-white/40">Totale interessi</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/40">Totale interessi</p>
                   <p className="text-sm font-bold">{totalInterest.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€</p>
                 </div>
               </div>
@@ -321,7 +319,7 @@ export default function LoanCalculatorFull() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6">
         <div className="mb-4 flex items-center gap-2">
           <BarChart3 size={18} className="text-secondary" />
-          <h3 className="text-sm font-black text-slate-900">Confronto prodotti</h3>
+          <h3 className="text-sm font-bold text-slate-900">Confronto prodotti</h3>
           <span className="text-xs text-slate-400">— stesso importo e durata</span>
         </div>
         <div className="relative">
@@ -330,11 +328,11 @@ export default function LoanCalculatorFull() {
           <table className="w-full min-w-[500px] text-sm">
             <thead>
               <tr className="border-b border-slate-100">
-                <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-slate-500">Prodotto</th>
-                <th className="px-3 py-2 text-center text-[10px] font-black uppercase tracking-wider text-slate-500">TAN</th>
-                <th className="px-3 py-2 text-center text-[10px] font-black uppercase tracking-wider text-slate-500">Rata</th>
-                <th className="px-3 py-2 text-center text-[10px] font-black uppercase tracking-wider text-slate-500">Totale</th>
-                <th className="px-3 py-2 text-center text-[10px] font-black uppercase tracking-wider text-slate-500">Interessi</th>
+                <th className="px-3 py-2 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500">Prodotto</th>
+                <th className="px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">TAN</th>
+                <th className="px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Rata</th>
+                <th className="px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Totale</th>
+                <th className="px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">Interessi</th>
               </tr>
             </thead>
             <tbody>
@@ -351,11 +349,11 @@ export default function LoanCalculatorFull() {
                       <div className="flex items-center gap-2">
                         <span className={`h-2 w-2 rounded-full ${productColors[c.slug]}`} />
                         <span className={`font-bold ${active ? 'text-primary' : 'text-slate-700'}`}>{c.shortTitle}</span>
-                        {active && <span className="rounded bg-secondary/10 px-1.5 py-0.5 text-[9px] font-black text-secondary">ATTIVO</span>}
+                        {active && <span className="rounded bg-secondary/10 px-1.5 py-0.5 text-[9px] font-bold text-secondary">ATTIVO</span>}
                       </div>
                     </td>
                     <td className="px-3 py-3 text-center font-bold text-slate-600">{(c.tan * 100).toFixed(1)}%</td>
-                    <td className="px-3 py-3 text-center font-black text-primary">
+                    <td className="px-3 py-3 text-center font-bold text-primary">
                       {c.monthly.toFixed(0)}€
                     </td>
                     <td className="px-3 py-3 text-center font-bold text-slate-600">

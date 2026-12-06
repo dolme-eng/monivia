@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { motion, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { calculateLoan } from '@/utils/finance';
@@ -85,20 +84,8 @@ export default function SimulatorHorizontal() {
      Desktop (lg+) : 4 colonne
   ───────────────────────────────────────────────────────────── */
   return (
-    <div
-      className="relative overflow-hidden rounded-xl border border-slate-200 bg-white"
-      style={{ boxShadow: 'var(--shadow-card)' }}
-    >
-      <div className="absolute inset-0" aria-hidden>
-        <Image
-          src="/assets/pro_bg.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-      </div>
-      <div className="pointer-events-none absolute inset-0 bg-primary/80 backdrop-blur-[4px]" aria-hidden />
+    <div className="card-premium relative overflow-hidden rounded-3xl bg-white/95 backdrop-blur-sm">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-secondary/10 blur-3xl" aria-hidden />
 
       {/* ─── Zona controlli ─── */}
       <div className="relative z-10 p-3 sm:p-4">
@@ -110,8 +97,8 @@ export default function SimulatorHorizontal() {
           <div className="rounded-lg bg-slate-50 p-5 sm:p-6">
             <div className="mb-4 flex items-start justify-between gap-2">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Importo</p>
-                <p className="mt-0.5 text-sm font-medium text-slate-500">Scegli quanto ti serve</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">Importo</p>
+                <p className="mt-0.5 text-sm font-medium text-slate-600">Scegli quanto ti serve</p>
               </div>
               <div className="flex items-baseline gap-0.5 shrink-0">
                 <input
@@ -122,10 +109,10 @@ export default function SimulatorHorizontal() {
                   step={1000}
                   onChange={handleAmountChange}
                   onBlur={handleAmountBlur}
-                  className="w-20 bg-transparent text-right text-xl font-black tabular-nums text-primary outline-none sm:w-24 sm:text-2xl"
+                  className="w-20 bg-transparent text-right text-xl font-bold tabular-nums text-primary outline-none sm:w-24 sm:text-2xl"
                   aria-label="Importo prestito in euro"
                 />
-                <span className="text-xl font-black text-secondary sm:text-2xl">€</span>
+                <span className="text-xl font-bold text-secondary-text sm:text-2xl">€</span>
               </div>
             </div>
             <input
@@ -141,22 +128,22 @@ export default function SimulatorHorizontal() {
               aria-valuenow={amount}
               aria-valuetext={`${amount.toLocaleString('it-IT')} euro`}
             />
-            <div className="mt-2.5 flex justify-between text-[10px] font-black uppercase tracking-wider text-slate-500">
+            <div className="mt-2.5 flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-600">
               <span>5.000€</span>
               <span>1.000.000€</span>
             </div>
           </div>
 
           {/* ── Durata ── */}
-          <div className="rounded-lg bg-slate-50 p-5 sm:p-6">
+          <div className="rounded-2xl bg-surface p-5 sm:p-6">
             <div className="mb-4 flex items-start justify-between gap-2">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Durata</p>
-                <p className="mt-0.5 text-sm font-medium text-slate-500">Adatta la rata</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">Durata</p>
+                <p className="mt-0.5 text-sm font-medium text-slate-600">Adatta la rata</p>
               </div>
-              <p className="text-xl font-black text-primary shrink-0 sm:text-2xl">
+              <p className="text-xl font-bold text-primary shrink-0 sm:text-2xl">
                 {months}
-                <span className="ml-1 text-sm font-bold text-slate-400">mesi</span>
+                <span className="ml-1 text-sm font-bold text-slate-600">mesi</span>
               </p>
             </div>
             <input
@@ -172,7 +159,7 @@ export default function SimulatorHorizontal() {
               aria-valuenow={months}
               aria-valuetext={`${months} mesi`}
             />
-            <div className="mt-2.5 flex justify-between text-[10px] font-black uppercase tracking-wider text-slate-500">
+            <div className="mt-2.5 flex justify-between text-[10px] font-bold uppercase tracking-wider text-slate-600">
               <span>12 mesi</span>
               <span>360 mesi</span>
             </div>
@@ -182,7 +169,7 @@ export default function SimulatorHorizontal() {
           <button
             type="button"
             onClick={() => setInsurance((v) => !v)}
-            className="rounded-lg border border-slate-200 bg-white p-5 text-left transition-all hover:border-secondary/40 hover:shadow-md sm:p-6"
+            className="rounded-2xl border border-slate-200 bg-white p-5 text-left transition-all hover:border-secondary/50 hover:shadow-md sm:p-6"
             aria-pressed={insurance}
             aria-label={`Assicurazione ${insurance ? 'inclusa' : 'non inclusa'}`}
           >
@@ -190,14 +177,14 @@ export default function SimulatorHorizontal() {
             <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-0">
               <div
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors sm:mb-4 ${
-                  insurance ? 'bg-secondary text-primary' : 'bg-slate-100 text-slate-400'
+                  insurance ? 'bg-secondary text-primary' : 'bg-slate-100 text-slate-500'
                 }`}
               >
                 <ShieldCheck size={22} />
               </div>
               <div className="flex-1">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Assicurazione</p>
-                <p className="mt-1 text-sm font-black text-primary">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">Assicurazione</p>
+                <p className="mt-1 text-sm font-bold text-primary">
                   {insurance ? 'Inclusa' : 'Non inclusa'}
                 </p>
               </div>
@@ -221,20 +208,21 @@ export default function SimulatorHorizontal() {
               Tablette : span-2 (occupa tutta la larghezza della 2a riga)
               Mobile  : nascosto qui, mostrato nella barra bassa
           */}
-          <div className="relative hidden overflow-hidden rounded-lg bg-primary p-5 text-white sm:block sm:p-6 lg:block">
+          <div className="relative hidden overflow-hidden rounded-2xl bg-primary p-5 text-white sm:block sm:p-6 lg:block">
+            <div className="aurora aurora-cyan -right-10 -top-10 h-40 w-40 opacity-70" aria-hidden />
             <div className="flex h-full flex-col justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-white/40">
+              <div className="relative z-10">
+                <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/60">
                   Rata stimata
                 </p>
                 <div className="mt-2 flex items-baseline gap-1">
-                  <span className="text-3xl font-black tracking-tight sm:text-4xl">
+                  <span className="text-3xl font-bold tracking-tight sm:text-4xl">
                     <AnimatedNumber value={monthly} />
                   </span>
-                  <span className="text-lg font-black text-secondary">€</span>
-                  <span className="ml-1 text-sm text-white/45">/mese</span>
+                  <span className="text-lg font-bold text-secondary">€</span>
+                  <span className="ml-1 text-sm text-white/60">/mese</span>
                 </div>
-                <p className="mt-3 text-[11px] leading-relaxed text-white/45">
+                <p className="mt-3 text-[11px] leading-relaxed text-white/60">
                   TAEG {taeg > 0 ? 'indicativo ' : ''}{(taeg * 100).toFixed(2)}% · TAN {(tan * 100).toFixed(2)}%
                   <br />
                   Totale {totalDue.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€
@@ -245,7 +233,7 @@ export default function SimulatorHorizontal() {
                 onClick={handleContinue}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="btn-cyan w-full text-sm"
+                className="btn-cyan relative z-10 w-full text-sm"
               >
                 Continua
                 <ArrowRight size={15} />
@@ -259,17 +247,17 @@ export default function SimulatorHorizontal() {
       {/* ── Barra risultato mobile (< sm) ──
           Mostrato solo su telefono, fissato in fondo al widget.
       */}
-      <div className="relative z-10 flex items-center justify-between gap-3 rounded-b-[32px] bg-primary px-5 py-4 sm:hidden">
+      <div className="relative z-10 flex items-center justify-between gap-3 bg-primary px-5 py-4 sm:hidden">
         <div>
-          <p className="text-[9px] font-black uppercase tracking-[0.22em] text-white/40">Rata stimata</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-white/60">Rata stimata</p>
           <div className="mt-0.5 flex items-baseline gap-1">
-            <span className="text-2xl font-black tabular-nums text-white">
+            <span className="text-2xl font-bold tabular-nums text-white">
               <AnimatedNumber value={monthly} />
             </span>
-            <span className="text-base font-black text-secondary">€</span>
-            <span className="text-xs text-white/40">/mese</span>
+            <span className="text-base font-bold text-secondary">€</span>
+            <span className="text-xs text-white/60">/mese</span>
           </div>
-          <p className="text-[10px] text-white/35">
+          <p className="text-[10px] text-white/55">
             TAEG indicativo {(taeg * 100).toFixed(2)}% · {totalDue.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€
           </p>
         </div>

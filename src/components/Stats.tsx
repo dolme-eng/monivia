@@ -87,7 +87,7 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-primary py-20 sm:py-24">
+    <section className="grain relative overflow-hidden bg-primary-deep py-20 sm:py-24">
       <div className="absolute inset-0" aria-hidden>
         <Image
           src={statsBg}
@@ -102,16 +102,18 @@ export default function Stats() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(10,22,40,0.85) 0%, rgba(10,22,40,0.55) 50%, rgba(10,22,40,0.85) 100%)',
+            'linear-gradient(to bottom, rgba(5,13,26,0.88) 0%, rgba(5,13,26,0.62) 50%, rgba(5,13,26,0.88) 100%)',
         }}
         aria-hidden
       />
+      <div className="aurora aurora-cyan left-[-10%] top-[20%] h-[420px] w-[420px] opacity-35" aria-hidden />
+      <div className="aurora aurora-indigo bottom-[10%] right-[-8%] h-[380px] w-[380px] opacity-30" aria-hidden />
 
       <div className="site-container relative z-10">
         <motion.div {...fadeInUp} className="mb-14 text-center">
           <div className="badge-dark inline-flex mb-5">I nostri numeri</div>
-          <h2 className="text-section-title font-black text-white">
-            Risultati che parlano da soli
+          <h2 className="text-section-title text-white">
+            Risultati che <span className="font-serif-accent text-secondary">parlano da soli</span>
           </h2>
         </motion.div>
 
@@ -123,12 +125,12 @@ export default function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.09 }}
-              className="rounded-xl border border-white/15 bg-[#0f1f35]/80 backdrop-blur-md p-5 text-center sm:p-7"
+              className="rounded-3xl border border-white/10 bg-ink-800/70 p-5 backdrop-blur-md sm:p-7"
             >
-              <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg ${stat.iconBg} ${stat.iconColor}`}>
-                <stat.Icon size={26} aria-hidden />
+              <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${stat.iconBg} ${stat.iconColor}`}>
+                <stat.Icon size={24} aria-hidden />
               </div>
-              <div className="text-4xl font-black text-white sm:text-5xl">
+              <div className="font-display text-4xl font-bold text-white sm:text-5xl">
                 <AnimatedStat end={stat.num} suffix={stat.suffix} />
               </div>
               <p className="mt-2 text-[11px] font-bold uppercase tracking-widest text-white/45 sm:text-xs">

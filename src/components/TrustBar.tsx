@@ -27,16 +27,16 @@ export default function TrustBar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="group flex items-center gap-3 rounded-lg bg-slate-50 p-4 transition-all duration-200 hover:bg-white hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/40 sm:p-5"
+                className="card-lift group flex items-center gap-3.5 rounded-2xl border border-transparent bg-surface/60 p-4 hover:border-slate-200/80 hover:bg-white sm:p-5"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary transition-colors group-hover:bg-secondary group-hover:text-white">
-                  <item.icon size={20} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-secondary/25 bg-secondary/10 text-secondary transition-all duration-300 group-hover:bg-secondary group-hover:text-white">
+                  <item.icon size={19} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
                     {item.label}
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-black text-primary transition-colors group-hover:text-secondary">
+                  <p className="mt-0.5 truncate text-sm font-semibold text-primary transition-colors group-hover:text-secondary-text">
                     {item.value}
                   </p>
                 </div>

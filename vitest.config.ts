@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import path from 'path';
 
 export default defineConfig({
@@ -7,7 +7,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: [],
     testTimeout: 10000,
-    exclude: ['e2e/**', 'e2e/**/*.spec.ts'],
+    exclude: [...configDefaults.exclude, 'e2e/**', 'e2e/**/*.spec.ts'],
   },
   resolve: {
     alias: {

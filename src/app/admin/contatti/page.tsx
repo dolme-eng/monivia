@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Trash2, Mail, MailOpen, User } from 'lucide-react';
+import { Trash2, Mail, User } from 'lucide-react';
 import { getCsrfToken } from '@/lib/csrf-client';
 
 type ContactMessage = {
@@ -42,7 +42,8 @@ export default function AdminContactsPage() {
   }, []);
 
   useEffect(() => {
-    fetchMessages();
+    const timer = window.setTimeout(() => void fetchMessages(), 0);
+    return () => window.clearTimeout(timer);
   }, [fetchMessages]);
 
   const handleDelete = async (id: string) => {
@@ -62,7 +63,7 @@ export default function AdminContactsPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-primary">Messaggi di contatto</h1>
+          <h1 className="text-2xl font-bold text-primary">Messaggi di contatto</h1>
           <p className="text-sm text-slate-500">{pagination.total} messaggi ricevuti</p>
         </div>
       </div>
@@ -116,7 +117,7 @@ export default function AdminContactsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedMessage(null)}>
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-black text-primary">{selectedMessage.oggetto}</h2>
+              <h2 className="text-lg font-bold text-primary">{selectedMessage.oggetto}</h2>
               <button onClick={() => setSelectedMessage(null)} className="text-slate-400 hover:text-slate-600">✕</button>
             </div>
             <div className="space-y-3 text-sm">

@@ -11,22 +11,22 @@ export default function TariffTable() {
       <table className="w-full min-w-[700px] border-collapse">
         <thead>
           <tr className="border-b border-slate-200">
-            <th className="px-4 py-4 text-left text-xs font-black uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
               Prodotto
             </th>
-            <th className="px-4 py-4 text-center text-xs font-black uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-4 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
               TAN
             </th>
-            <th className="px-4 py-4 text-center text-xs font-black uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-4 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
               Importo max
             </th>
-            <th className="px-4 py-4 text-center text-xs font-black uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-4 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
               Durata max
             </th>
-            <th className="px-4 py-4 text-center text-xs font-black uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-4 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
               Rata* (esempio)
             </th>
-            <th className="px-4 py-4 text-left text-xs font-black uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-4 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
               Vantaggi
             </th>
             <th className="px-4 py-4" />
@@ -43,7 +43,7 @@ export default function TariffTable() {
                   <p className="mt-0.5 text-xs text-slate-400">{p.description}</p>
                 </td>
                 <td className="px-4 py-5 text-center">
-                  <span className="text-lg font-black text-secondary">{(p.tan * 100).toFixed(1)}%</span>
+                  <span className="text-lg font-bold text-secondary">{(p.tan * 100).toFixed(1)}%</span>
                 </td>
                 <td className="px-4 py-5 text-center text-sm font-bold text-slate-700">
                   {slug === 'immobiliare' ? '500.000€' : slug === 'personale' ? '100.000€' : slug === 'consolidamento' ? '200.000€' : '50.000€'}
@@ -52,7 +52,7 @@ export default function TariffTable() {
                   {slug === 'immobiliare' ? '360 mesi' : slug === 'business' ? '120 mesi' : '84 mesi'}
                 </td>
                 <td className="px-4 py-5 text-center">
-                  <span className="text-sm font-black text-primary">{example.monthly.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€</span>
+                  <span className="text-sm font-bold text-primary">{example.monthly.toLocaleString('it-IT', { maximumFractionDigits: 0 })}€</span>
                   <span className="block text-[10px] text-slate-400">/mese</span>
                 </td>
                 <td className="px-4 py-5">

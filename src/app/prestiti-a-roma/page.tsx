@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Richiedi un prestito a Roma con Monivia. Tasso fisso, risposta in 48 ore, assistenza dedicata nella tua città.',
   path: '/prestiti-a-roma',
   keywords: ['prestito Roma', 'finanziamento Roma', 'prestito online Roma'],
-  image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200',
+  image: '/assets/city_roma.webp',
 });
 
 const localBusinessJsonLd = {

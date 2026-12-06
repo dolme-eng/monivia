@@ -2,12 +2,33 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SkipToContent from "@/components/SkipToContent";
 import ClientWidgets from "@/components/ClientWidgets";
+import MotionProvider from "@/components/MotionProvider";
 import { siteConfig } from "@/config/site";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import GoogleAnalyticsWrapper from "@/components/GoogleAnalyticsWrapper";
 import { headers } from "next/headers";
 
-const inter = Inter({ subsets: ["latin"] });
+/* Polices auto-hébergées (@fontsource) : aucune requête Google Fonts au build ni au runtime. */
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+  display: "swap",
+});
+const sora = localFont({
+  src: "../../node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--font-sora",
+  display: "swap",
+});
+const instrumentSerif = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -139,8 +160,8 @@ export default async function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} Blog`} href="/rss" />
-        <meta name="msapplication-TileColor" content="#0f172a" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="msapplication-TileColor" content="#0a1628" />
+        <meta name="theme-color" content="#0a1628" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -170,12 +191,14 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased relative`}>
-        <SkipToContent />
-        <div id="site-content" tabIndex={-1}>
-          {children}
-        </div>
-        <ClientWidgets />
+      <body className={`${inter.variable} ${sora.variable} ${instrumentSerif.variable} antialiased relative`}>
+        <MotionProvider>
+          <SkipToContent />
+          <div id="site-content" tabIndex={-1}>
+            {children}
+          </div>
+          <ClientWidgets />
+        </MotionProvider>
         <GoogleAnalyticsWrapper gaId={process.env.NEXT_PUBLIC_GA_ID || ""} nonce={nonce} />
       </body>
     </html>

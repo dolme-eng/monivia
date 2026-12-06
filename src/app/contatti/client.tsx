@@ -3,7 +3,7 @@
 import { Suspense, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm, type Resolver } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from '@/lib/zod-resolver';
 import { usePathname } from 'next/navigation';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import Footer from '@/components/Footer';
@@ -92,7 +92,7 @@ function ContattiContent() {
         title="Contattaci"
         description="Hai una domanda? La nostra squadra è a tua disposizione con risposte rapide e un tono chiaro."
         variant="image"
-        imageSrc="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200"
+        imageSrc="/assets/img_support.webp"
         imageAlt="Ufficio moderno con team di supporto"
       />
 
@@ -115,14 +115,14 @@ function ContattiContent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="surface-card group flex flex-col items-center gap-4 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-secondary/30 sm:p-8"
+                className="surface-card card-lift group flex flex-col items-center gap-4 p-6 text-center hover:border-secondary/40 sm:p-8"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-secondary/10 text-secondary transition-colors group-hover:bg-secondary group-hover:text-primary">
-                  <Icon size={26} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/10 text-secondary transition-all duration-300 group-hover:rotate-3 group-hover:bg-secondary group-hover:text-primary">
+                  <Icon size={25} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">{label}</p>
-                  <p className="mt-1.5 text-sm font-black text-primary transition-colors group-hover:text-secondary">{value}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-600">{label}</p>
+                  <p className="mt-1.5 text-sm font-semibold text-primary transition-colors group-hover:text-secondary-text">{value}</p>
                 </div>
               </motion.a>
             ))}
@@ -132,7 +132,7 @@ function ContattiContent() {
           <div className="mx-auto max-w-2xl">
             <motion.div {...fadeInUp} className="mb-8 text-center">
               <div className="badge inline-flex mb-4">Scrivici</div>
-              <h2 className="section-heading">Invia un messaggio</h2>
+              <h2 className="section-heading">Invia un <span className="font-serif-accent text-gradient">messaggio</span></h2>
               <p className="section-copy mt-3">Ti risponderemo entro 48 ore lavorative.</p>
             </motion.div>
 
@@ -144,7 +144,7 @@ function ContattiContent() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="page-contact-nome" className="mb-2 block ml-1 text-xs font-black uppercase tracking-widest text-slate-500">
+                    <label htmlFor="page-contact-nome" className="mb-2 block ml-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                       Nome *
                     </label>
                     <input
@@ -160,7 +160,7 @@ function ContattiContent() {
                     <ErrorMessage id="error-page-nome" message={errors.nome?.message} />
                   </div>
                   <div>
-                    <label htmlFor="page-contact-email" className="mb-2 block ml-1 text-xs font-black uppercase tracking-widest text-slate-500">
+                    <label htmlFor="page-contact-email" className="mb-2 block ml-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                       Email *
                     </label>
                     <input
@@ -179,7 +179,7 @@ function ContattiContent() {
                 </div>
 
                 <div>
-                  <label htmlFor="page-contact-oggetto" className="mb-2 block ml-1 text-xs font-black uppercase tracking-widest text-slate-500">
+                  <label htmlFor="page-contact-oggetto" className="mb-2 block ml-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                     Oggetto *
                   </label>
                   <input
@@ -195,7 +195,7 @@ function ContattiContent() {
                 </div>
 
                 <div>
-                  <label htmlFor="page-contact-message" className="mb-2 block ml-1 text-xs font-black uppercase tracking-widest text-slate-500">
+                  <label htmlFor="page-contact-message" className="mb-2 block ml-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                     Messaggio *
                   </label>
                   <textarea

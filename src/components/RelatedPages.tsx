@@ -10,7 +10,7 @@ export default function RelatedPages({ pages }: { pages: RelatedPage[] }) {
   if (!pages.length) return null;
   return (
     <section className="mt-16 rounded-2xl bg-slate-50 p-8">
-      <h2 className="text-lg font-black text-primary mb-4">Pagine correlate</h2>
+      <h2 className="text-lg font-bold text-primary mb-4">Pagine correlate</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {pages.map((page) => (
           <Link

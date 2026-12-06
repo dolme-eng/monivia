@@ -18,7 +18,7 @@ export default function LavoraConNoiClient() {
         title="Lavora con noi"
         description="Unisciti alla squadra Monivia e aiutaci a costruire un'esperienza finanziaria più semplice, più chiara e più umana."
         variant="image"
-        imageSrc="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200"
+        imageSrc="/assets/img_team.webp"
         imageAlt="Squadra che collabora in ufficio"
       />
 
@@ -39,7 +39,7 @@ export default function LavoraConNoiClient() {
               <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
                 <Users size={28} aria-hidden />
               </div>
-              <h2 className="text-2xl font-black text-primary">Perché Monivia?</h2>
+              <h2 className="text-2xl font-bold text-primary">Perché Monivia?</h2>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 Cerchiamo profili capaci di unire precisione, senso del servizio e voglia di far crescere un marchio fintech esigente.
               </p>
@@ -50,7 +50,7 @@ export default function LavoraConNoiClient() {
                   { title: 'Spirito di squadra', text: 'Scambi semplici, organizzazione chiara e obiettivi condivisi.' },
                 ].map((item) => (
                   <div key={item.title} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-sm font-black text-primary">{item.title}</p>
+                    <p className="text-sm font-bold text-primary">{item.title}</p>
                     <p className="mt-1 text-sm leading-6 text-slate-600">{item.text}</p>
                   </div>
                 ))}
@@ -65,14 +65,14 @@ export default function LavoraConNoiClient() {
               className="surface-card p-6 sm:p-8 lg:p-10"
             >
               <div className="text-center">
-                <h3 className="text-2xl font-black text-primary">Posizioni aperte</h3>
+                <h3 className="text-2xl font-bold text-primary">Posizioni aperte</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
                   Al momento non ci sono posizioni aperte, ma siamo sempre alla ricerca di talenti creativi e motivati. Inviaci il tuo curriculum.
                 </p>
               </div>
 
               <div className="mt-8 rounded-xl border border-dashed border-slate-200 bg-slate-50 p-6">
-                <p className="text-center text-[10px] font-black uppercase tracking-[0.24em] text-secondary">
+                <p className="text-center text-[10px] font-bold uppercase tracking-[0.24em] text-secondary">
                   Candidatura spontanea
                 </p>
                 <p className="mt-3 text-center text-sm leading-7 text-slate-600">

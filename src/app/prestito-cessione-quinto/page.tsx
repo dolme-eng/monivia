@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Cessione del quinto dello stipendio o della pensione. Rata trattenuta in busta paga, nessuna garanzia extra.',
   path: '/prestito-cessione-quinto',
   keywords: ['cessione del quinto', 'prestito cessione quinto', 'quinto stipendio'],
-  image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200',
+  image: '/assets/img_calc.webp',
 });
 
 const faqJsonLd = {

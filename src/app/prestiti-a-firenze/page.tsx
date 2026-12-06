@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Richiedi un prestito a Firenze con Monivia. Tasso fisso, risposta in 48 ore, assistenza dedicata nella tua città.',
   path: '/prestiti-a-firenze',
   keywords: ['prestito Firenze', 'finanziamento Firenze', 'prestito online Firenze'],
-  image: 'https://images.unsplash.com/photo-1543429776-2782f8f3e2b4?w=1200',
+  image: '/assets/city_firenze.webp',
 });
 
 const localBusinessJsonLd = {

@@ -24,7 +24,7 @@ function brandEmailShell({ eyebrow, title, intro, body, plainText, footer }: Bra
     <div style="margin:0;padding:0;background:#f8fafc;">
       <div style="max-width:640px;margin:0 auto;padding:24px 16px 40px 16px;">
         <div style="background:#0a1628;border-radius:24px 24px 0 0;padding:32px;text-align:center;">
-          <div style="color:#ffffff;font-size:32px;font-weight:900;letter-spacing:-1px;">MO<span style="color:#00d4ff;">NIVIA</span></div>
+          <div aria-label="Monivia" style="color:#ffffff;font-size:32px;font-weight:900;letter-spacing:-1px;">MO<span style="color:#00d4ff;">NIVIA</span></div>
           <div style="margin-top:8px;color:#94a3b8;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${safeEyebrow}</div>
         </div>
         <div style="background:#ffffff;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 24px 24px;padding:32px;">

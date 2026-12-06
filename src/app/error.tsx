@@ -22,10 +22,10 @@ export default function Error({
       <Navbar />
       <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-primary px-4 py-24 text-white">
         <div className="relative z-10 mx-auto max-w-lg text-center">
-          <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-[#0f1f35] text-red-400">
+          <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-ink-800 text-red-400">
             <AlertCircle size={48} />
           </div>
-          <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             Qualcosa è andato storto
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-white/60">

@@ -35,7 +35,7 @@ export default function Home() {
                 name: 'Quanto costa un prestito con Monivia?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Il TAN parte dal 1,8% fisso. Non ci sono spese nascoste: il costo totale è indicato chiaramente prima della firma. Esempio: 10.000€ in 60 mesi, rata mensile 179,50€, totale 10.770€.',
+                  text: 'Il TAN parte dal 1,8% fisso. Non ci sono spese nascoste: il costo totale è indicato chiaramente prima della firma. Esempio: 10.000€ in 60 mesi, TAN 2%, TAEG indicativo 2,73%, assicurazione inclusa, rata mensile 180,28€, totale 10.816,66€.',
                 },
               },
               {
@@ -112,10 +112,13 @@ export default function Home() {
 
       <OffersTabs />
 
-      <section id="richiedi" className="section-pad relative bg-slate-50">
+      <section id="richiedi" className="section-pad relative overflow-hidden bg-surface">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
         <div className="site-container relative z-10">
           <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-            <h2 className="section-heading">Inizia la tua richiesta</h2>
+            <h2 className="section-heading text-balance">
+              Inizia la tua <span className="font-serif-accent text-gradient">richiesta</span>
+            </h2>
             <p className="section-copy mt-5">
               Compila il modulo in meno di 2 minuti. Nessun impegno e impatto nullo sul tuo punteggio creditizio.
             </p>

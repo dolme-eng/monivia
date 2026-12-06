@@ -22,7 +22,7 @@ export function SkeletonText({ lines = 3, className = '' }: { lines?: number; cl
 
 export function SkeletonCard({ className = '' }: { className?: string }) {
   return (
-    <div className={`rounded-xl border border-slate-100 bg-white p-6 ${className}`} aria-hidden="true">
+    <div className={`rounded-2xl border border-slate-200/70 bg-white p-6 ${className}`} aria-hidden="true">
       <SkeletonBlock className="mb-4 h-6 w-1/3" />
       <SkeletonText lines={2} className="mb-4" />
       <SkeletonBlock className="h-10 w-full" />

@@ -35,9 +35,11 @@ export default function VideoPromo() {
 
   return (
     <section
-      className="relative overflow-hidden bg-primary py-20 sm:py-28"
+      className="grain relative overflow-hidden bg-primary py-20 sm:py-28"
       aria-labelledby="video-promo-title"
     >
+      <div className="aurora aurora-cyan left-[-12%] top-[10%] h-[440px] w-[440px] opacity-40" aria-hidden />
+      <div className="aurora aurora-indigo bottom-[-15%] right-[-8%] h-[400px] w-[400px] opacity-35" aria-hidden />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -61,11 +63,11 @@ export default function VideoPromo() {
           </div>
           <h2
             id="video-promo-title"
-            className="text-section-title font-black text-white"
+            className="text-section-title text-white"
           >
             Il futuro del credito,{' '}
             <br className="hidden sm:block" />
-            spiegato in 60 secondi
+            spiegato in <span className="font-serif-accent text-secondary">60 secondi</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-white/65">
             Guarda come abbiamo semplificato il processo di finanziamento per offrirti
@@ -78,8 +80,8 @@ export default function VideoPromo() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: reducedMotion ? 0 : 0.7, delay: reducedMotion ? 0 : 0.15 }}
-          className="group relative mx-auto aspect-video max-w-5xl cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-slate-900"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="group relative mx-auto aspect-video max-w-5xl cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-slate-900"
+          style={{ boxShadow: 'var(--shadow-lift)' }}
           role="button"
           tabIndex={isPlaying ? -1 : 0}
           aria-label="Riproduci il video di presentazione Monivia"

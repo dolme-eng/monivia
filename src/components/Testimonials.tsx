@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { useReducedMotion } from '@/lib/motion';
@@ -43,14 +44,16 @@ export default function TestimonialSlider() {
 
   return (
     <div
-      className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#0f1f35] p-6 sm:p-8"
+      className="grain relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-ink-800 p-6 sm:p-8"
+      style={{ boxShadow: 'var(--shadow-card)' }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false); }}
     >
-      {/* Quote icon */}
-      <Quote size={28} className="mb-5 shrink-0 text-accent opacity-80" aria-hidden />
+      {/* Quote icon + halo */}
+      <div className="aurora aurora-cyan -right-16 -top-16 h-44 w-44 opacity-40" aria-hidden />
+      <Quote size={28} className="relative z-10 mb-5 shrink-0 text-accent opacity-80" aria-hidden />
 
       <div className="relative grow overflow-hidden">
         <AnimatePresence mode="wait">
@@ -82,15 +85,16 @@ export default function TestimonialSlider() {
               &quot;{t.quote}&quot;
             </p>
               <div className="flex items-center gap-3">
-              <img
+              <Image
                 src={t.photo}
                 alt={`Foto profilo di ${t.name}`}
-                className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white/20 shadow-lg"
-                loading="lazy"
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded-full object-cover shadow-lg ring-2 ring-white/20"
               />
               <div>
                 <p className="text-base font-bold text-white">{t.name}</p>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">{t.profession} — {t.city}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent">{t.profession} — {t.city}</p>
                 <p className="text-[10px] font-medium text-white/60">{t.amount}</p>
               </div>
             </div>

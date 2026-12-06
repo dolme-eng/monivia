@@ -88,8 +88,8 @@ export default function ExitIntentModal() {
             >
               <X size={20} />
             </button>
-            <p className="text-xs font-black uppercase tracking-wider text-secondary">Non andare via!</p>
-            <h2 id="exit-modal-title" className="mt-3 text-2xl font-black text-primary">
+            <p className="text-xs font-bold uppercase tracking-wider text-secondary">Non andare via!</p>
+            <h2 id="exit-modal-title" className="mt-3 text-2xl font-bold text-primary">
               Calcola la tua rata in 30 secondi
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-500">

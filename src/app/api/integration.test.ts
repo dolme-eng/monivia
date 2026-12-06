@@ -40,7 +40,7 @@ describe('/api/contact', () => {
     const req = makeRequest('/api/contact', { nome: 'Mario' });
     const { POST } = await import('@/app/api/contact/route');
     const res = await POST(req);
-    expect(res.status).toBe(403);
+    expect(res?.status).toBe(403);
   });
 
   it('rejects invalid JSON body', async () => {
@@ -51,14 +51,14 @@ describe('/api/contact', () => {
     });
     const { POST } = await import('@/app/api/contact/route');
     const res = await POST(req);
-    expect(res.status).toBe(400);
+    expect(res?.status).toBe(400);
   });
 
   it('rejects missing required fields', async () => {
     const req = makeRequest('/api/contact', { nome: 'M' }, csrfToken);
     const { POST } = await import('@/app/api/contact/route');
     const res = await POST(req);
-    expect(res.status).toBe(400);
+    expect(res?.status).toBe(400);
   });
 
   it('succeeds with valid data', async () => {
@@ -66,7 +66,8 @@ describe('/api/contact', () => {
     const req = makeRequest('/api/contact', data, csrfToken);
     const { POST } = await import('@/app/api/contact/route');
     const res = await POST(req);
-    const json = await res.json();
+    expect(res).toBeDefined();
+    const json = await res!.json();
     expect(json.success).toBe(true);
   });
 });

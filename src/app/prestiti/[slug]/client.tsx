@@ -24,11 +24,11 @@ const loanIcons: Record<LoanSlug, LucideIcon> = {
 };
 
 const heroImages: Record<LoanSlug, string> = {
-  personale: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200',
-  auto: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200',
-  immobiliare: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200',
-  consolidamento: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200',
-  business: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200',
+  personale: '/assets/img_savings.webp',
+  auto: '/assets/img_car.webp',
+  immobiliare: '/assets/img_home.webp',
+  consolidamento: '/assets/img_calc.webp',
+  business: '/assets/img_analytics.webp',
 };
 
 const productFaqs: Record<LoanSlug, { question: string; answer: string }[]> = {
@@ -85,17 +85,20 @@ function PrestitoDettaglioContent() {
       <Navbar />
 
       {/* Hero del prodotto */}
-      <section className="relative overflow-hidden bg-primary pb-20 pt-32 sm:pt-36 text-white">
+      <section className="grain relative overflow-hidden bg-primary-deep pb-20 pt-32 text-white sm:pt-36">
         <div className="absolute inset-0">
           <Image
             src={heroImages[slug]}
             alt=""
             fill
             priority
-            className="object-cover opacity-15"
+            sizes="100vw"
+            className="object-cover opacity-25"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-primary/75 to-primary" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary-deep/65 via-primary/85 to-primary" />
+        <div className="aurora aurora-cyan -left-24 top-12 h-80 w-80 opacity-35" aria-hidden />
+        <div className="aurora aurora-indigo -right-24 bottom-0 h-80 w-80 opacity-30" aria-hidden />
         <div className="site-container relative z-10">
           <Breadcrumbs
             className="mb-10 [&_a]:text-white/60 [&_a:hover]:text-secondary [&_span]:text-white/80"
@@ -111,7 +114,7 @@ function PrestitoDettaglioContent() {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-              className="mx-auto mb-7 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-xl border border-white/20 bg-[#0f1f35] text-secondary"
+              className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-3xl border border-white/15 bg-white/8 text-secondary backdrop-blur-md sm:h-24 sm:w-24"
             >
               <Icon size={44} strokeWidth={1.75} />
             </motion.div>
@@ -120,10 +123,10 @@ function PrestitoDettaglioContent() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
-              className="text-display font-black tracking-tight"
+              className="text-display tracking-tight"
             >
               {product.title}{' '}
-              <span className="text-gradient-cyan">Monivia</span>
+              <span className="font-serif-accent text-gradient-pan">Monivia</span>
             </motion.h1>
 
             <motion.p
@@ -146,7 +149,7 @@ function PrestitoDettaglioContent() {
                 <motion.div
                   key={benefit}
                   variants={fadeInUpAnimate}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0f1f35] px-4 py-2 text-sm font-bold text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm"
                 >
                   <CheckCircle size={14} className="text-secondary" />
                   {benefit}
@@ -203,12 +206,12 @@ function PrestitoDettaglioContent() {
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="surface-card p-5 sm:p-6 transition-all hover:-translate-y-0.5"
+                      className="surface-card card-lift p-5 sm:p-6"
                     >
-                      <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary/10 text-sm font-black text-secondary">
+                      <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary/10 text-sm font-bold text-secondary-text">
                         {item.stat}
                       </div>
-                      <h3 className="text-base font-black text-primary">{item.label}</h3>
+                      <h3 className="font-display text-base font-bold text-primary">{item.label}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{item.desc}</p>
                     </div>
                   ))}
@@ -228,9 +231,9 @@ function PrestitoDettaglioContent() {
                   ].map((doc, i) => (
                     <div
                       key={doc}
-                      className="flex items-center gap-4 rounded-lg border border-slate-100 bg-slate-50 p-4 sm:p-5"
+                      className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-surface/70 p-4 sm:p-5"
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-white">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
                         {i + 1}
                       </div>
                       <span className="text-sm font-bold text-slate-700">{doc}</span>
@@ -240,9 +243,9 @@ function PrestitoDettaglioContent() {
               </motion.div>
 
               {/* Immagine prodotto (desktop) */}
-              <motion.div variants={fadeInUpAnimate} className="relative hidden h-48 overflow-hidden rounded-xl lg:block">
+              <motion.div variants={fadeInUpAnimate} className="relative hidden h-56 overflow-hidden rounded-3xl shadow-premium lg:block">
                 <Image
-                  src={product.ogImage}
+                  src={heroImages[slug]}
                   alt={product.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -255,12 +258,12 @@ function PrestitoDettaglioContent() {
             {/* Form sticky */}
             <div
               id="richiedi"
-              className="scroll-mt-28 rounded-xl border border-slate-200 bg-slate-50/80 p-5 sm:p-7 lg:sticky lg:top-28"
-              style={{ boxShadow: 'var(--shadow-card)' }}
+              className="scroll-mt-28 rounded-3xl border border-slate-200/80 bg-surface/70 p-5 sm:p-7 lg:sticky lg:top-28"
+              style={{ boxShadow: 'var(--shadow-premium)' }}
             >
               <div className="mb-8 text-center">
                 <div className="badge inline-flex mb-3">Inizia ora</div>
-                <h2 className="text-2xl font-black text-primary">Richiedi ora</h2>
+                <h2 className="font-display text-2xl font-bold text-primary">Richiedi ora</h2>
                 <p className="mt-1.5 text-sm text-slate-500">Inizia la tua pratica online in soli 5 minuti.</p>
               </div>
               <LoanForm />
@@ -276,7 +279,7 @@ function PrestitoDettaglioContent() {
           <h2 className="section-heading mb-10 text-center">Domande frequenti su {product.shortTitle}</h2>
           <div className="space-y-4">
             {productFaqs[slug].map((faq, i) => (
-              <details key={i} className="group rounded-xl border border-slate-100 bg-white p-6 transition-all hover:shadow-sm">
+              <details key={i} className="group surface-card p-6 transition-all hover:border-secondary/30">
                 <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-900">
                   {faq.question}
                   <span className="ml-4 text-slate-400 transition-transform group-open:rotate-45">+</span>

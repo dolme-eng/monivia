@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm, type Resolver } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from '@/lib/zod-resolver';
 import { getCsrfToken } from '@/lib/csrf-client';
 import { careerSchema } from '@/lib/validations';
 import { ErrorMessage, fieldClass } from '@/components/form-shared';
@@ -25,7 +25,6 @@ export default function CareerForm() {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm<CareerFormValues>({
     resolver: zodResolver(careerSchema) as Resolver<CareerFormValues>,
@@ -62,7 +61,7 @@ export default function CareerForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4 text-left">
       <input type="text" {...register('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
       <div>
-        <label htmlFor="career-nome" className="mb-2 ml-1 block text-xs font-black uppercase tracking-widest text-slate-500">
+        <label htmlFor="career-nome" className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-slate-500">
           Nome completo *
         </label>
         <input
@@ -77,7 +76,7 @@ export default function CareerForm() {
         <ErrorMessage id="error-career-nome" message={errors.nome?.message} />
       </div>
       <div>
-        <label htmlFor="career-email" className="mb-2 ml-1 block text-xs font-black uppercase tracking-widest text-slate-500">
+        <label htmlFor="career-email" className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-slate-500">
           Email *
         </label>
         <input
@@ -93,7 +92,7 @@ export default function CareerForm() {
         <ErrorMessage id="error-career-email" message={errors.email?.message} />
       </div>
       <div>
-        <label htmlFor="career-message" className="mb-2 ml-1 block text-xs font-black uppercase tracking-widest text-slate-500">
+        <label htmlFor="career-message" className="mb-2 ml-1 block text-xs font-bold uppercase tracking-widest text-slate-500">
           Presentazione breve *
         </label>
         <textarea
@@ -112,7 +111,7 @@ export default function CareerForm() {
         whileTap={{ scale: 0.98 }}
         type="submit"
         disabled={isSubmitting || isSuccess}
-        className="btn-primary w-full py-4 text-xs font-black uppercase tracking-widest disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn-primary w-full py-4 text-xs font-bold uppercase tracking-widest disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? <span role="status" aria-live="polite">Invio in corso...</span> : isSuccess ? 'Candidatura inviata' : 'Invia candidatura'}
       </motion.button>

@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Confronto completo tra prestito online e prestito in banca. Tasso, tempi, costi e comodità a confronto.',
   path: '/confronto/prestito-online-vs-banca',
   keywords: ['prestito online o banca', 'confronto prestiti', 'quale prestito scegliere'],
-  image: 'https://images.unsplash.com/photo-1556742049-6726b3ff858f?w=1200',
+  image: '/assets/img_payment.webp',
 });
 
 const articleJsonLd = {
@@ -26,7 +26,7 @@ const articleJsonLd = {
     url: 'https://www.monivia.it',
   },
   url: 'https://www.monivia.it/confronto/prestito-online-vs-banca',
-  image: 'https://images.unsplash.com/photo-1556742049-6726b3ff858f?w=1200',
+  image: '/assets/img_payment.webp',
   datePublished: '2026-01-15',
   dateModified: '2026-08-15',
 };

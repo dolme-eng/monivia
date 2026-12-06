@@ -12,9 +12,9 @@ test.describe('Loan Form', () => {
 
   test('should validate required fields', async ({ page }) => {
     await page.click('button[type="submit"]');
-    
-    // Check for validation errors
-    const errorMessages = page.locator('text=required');
+
+    // Check for validation errors (messages de validation en italien)
+    const errorMessages = page.locator('text=obbligatorio');
     await expect(errorMessages).toBeVisible();
   });
 

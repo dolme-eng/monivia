@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Prestito personale o revolving? Confronto completo su tasso, costi, durata e migliori utilizzi.',
   path: '/confronto/prestito-personale-vs-revolving',
   keywords: ['prestito personale o revolving', 'differenze prestito revolving', 'quale prestito scegliere'],
-  image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200',
+  image: '/assets/img_calc.webp',
 });
 
 const articleJsonLd = {
@@ -26,7 +26,7 @@ const articleJsonLd = {
     url: 'https://www.monivia.it',
   },
   url: 'https://www.monivia.it/confronto/prestito-personale-vs-revolving',
-  image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200',
+  image: '/assets/img_calc.webp',
   datePublished: '2026-01-15',
   dateModified: '2026-08-15',
 };

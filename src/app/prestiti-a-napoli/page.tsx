@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Richiedi un prestito a Napoli con Monivia. Tasso fisso, risposta in 48 ore, assistenza dedicata nella tua città.',
   path: '/prestiti-a-napoli',
   keywords: ['prestito Napoli', 'finanziamento Napoli', 'prestito online Napoli'],
-  image: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=1200',
+  image: '/assets/city_napoli.webp',
 });
 
 const localBusinessJsonLd = {

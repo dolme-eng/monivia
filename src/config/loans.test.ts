@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { loanProducts, loanSlugs, isLoanSlug, type LoanSlug } from '@/config/loans';
+import { loanProducts, loanSlugs, isLoanSlug } from '@/config/loans';
 
 describe('loanProducts', () => {
   it('has 5 loan products', () => {

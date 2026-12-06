@@ -6,12 +6,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
+    // All assets are served locally (public/assets). Add remote patterns here if external images are ever needed.
+    remotePatterns: [],
   },
   async headers() {
     return [

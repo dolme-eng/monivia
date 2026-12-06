@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Richiedi un prestito a Torino con Monivia. Tasso fisso, risposta in 48 ore, assistenza dedicata nella tua città.',
   path: '/prestiti-a-torino',
   keywords: ['prestito Torino', 'finanziamento Torino', 'prestito online Torino'],
-  image: 'https://images.unsplash.com/photo-1594489428504-5c0c480a15fd?w=1200',
+  image: '/assets/city_torino.webp',
 });
 
 const localBusinessJsonLd = {

@@ -23,10 +23,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuVisible = isOpen;
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
   /* Aggiorna lo stato scrolled al scroll della pagina */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -44,6 +40,13 @@ export default function Navbar() {
   /* Focus trap nel drawer mobile */
   const drawerRef = useRef<HTMLDivElement>(null);
   const handleCloseRef = useRef<HTMLButtonElement>(null);
+
+  const openMenu = () => {
+    setIsOpen(true);
+  };
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (!menuVisible || !drawerRef.current) return;
@@ -76,28 +79,22 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [menuVisible, handleKeyDown]);
 
-  const openMenu = () => {
-    setIsOpen(true);
-  };
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
   const transparent = pathname === '/' && !scrolled && !menuVisible;
 
   const isActive = (href: string) => !href.includes('#') && pathname === href;
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
         transparent
-          ? 'text-white'
-          : 'border-b border-slate-200/70 bg-white text-primary shadow-sm'
+          ? 'bg-linear-to-b from-black/30 to-transparent text-white'
+          : 'border-b border-slate-200/60 bg-white/85 text-primary shadow-[0_1px_24px_-8px_rgba(10,22,40,0.12)] backdrop-blur-xl'
       }`}
     >
       {/* ── Barra utilità solo desktop ── */}
       <div
-        className={`hidden border-b text-[11px] font-black uppercase tracking-[0.18em] transition-all duration-300 md:block ${
-          transparent ? 'border-white/10 text-white/65' : 'border-slate-100 text-slate-400'
+        className={`hidden border-b text-[11px] font-bold uppercase tracking-[0.18em] transition-all duration-300 md:block ${
+          transparent ? 'border-white/10 text-white/65' : 'border-slate-100 text-slate-500'
         }`}
       >
         <div className="site-container flex h-9 items-center justify-between">
@@ -129,8 +126,9 @@ export default function Navbar() {
           onClick={closeMenu}
           className="relative z-50 flex items-center gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-secondary/50"
         >
-          <span className={`text-2xl font-black tracking-tight ${transparent ? 'text-white' : 'text-primary'}`}>
-            MO<span className="text-secondary">NIVIA</span>
+          <span className={`font-display text-[1.35rem] font-bold tracking-[-0.02em] ${transparent ? 'text-white' : 'text-primary'}`}>
+            MO<span className={transparent ? 'text-secondary' : 'text-secondary-text'}>NIVIA</span>
+            <span className={`ml-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${transparent ? 'bg-secondary' : 'bg-secondary'}`} aria-hidden />
           </span>
         </Link>
 
@@ -140,14 +138,14 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className={`rounded-full px-4 py-2 text-sm font-black transition-colors outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 ${
+              className={`link-underline rounded-full px-4 py-2 text-[13px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 ${
                 isActive(link.href)
                   ? transparent
                     ? 'bg-white/10 text-white'
-                    : 'bg-secondary/10 text-secondary'
+                    : 'bg-secondary/10 text-secondary-text'
                   : transparent
-                    ? 'text-white/70 hover:bg-white/10 hover:text-white'
-                    : 'text-slate-500 hover:bg-slate-100 hover:text-primary'
+                    ? 'text-white/70 hover:bg-white/8 hover:text-white'
+                    : 'text-slate-500 hover:bg-slate-100/80 hover:text-primary'
               }`}
             >
               {link.name}
@@ -161,7 +159,7 @@ export default function Navbar() {
           {!menuVisible && (
             <Link
               href="/#richiedi"
-              className="inline-flex rounded-lg bg-secondary px-3 py-2.5 text-[11px] font-black uppercase tracking-widest text-primary transition-all md:hidden"
+              className="inline-flex items-center rounded-full bg-secondary px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-primary transition-all md:hidden"
             >
               Richiedi
             </Link>
@@ -170,10 +168,10 @@ export default function Navbar() {
           {/* CTA desktop */}
           <Link
             href="/#richiedi"
-            className={`hidden items-center gap-2 rounded-lg px-5 py-3 text-xs font-black uppercase tracking-widest transition-all lg:inline-flex ${
+            className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-widest transition-all lg:inline-flex ${
               transparent
-                ? 'bg-white text-primary shadow-lg hover:bg-secondary hover:text-primary'
-                : 'bg-primary text-white hover:-translate-y-0.5 hover:bg-slate-800'
+                ? 'bg-white text-primary shadow-lg hover:bg-secondary'
+                : 'bg-primary text-white hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-10px_rgba(10,22,40,0.5)]'
             }`}
           >
             Richiedi prestito
@@ -242,10 +240,10 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={closeMenu}
-                      className={`flex items-center justify-between rounded-lg border px-5 py-4 text-lg font-black text-white transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border px-5 py-4 font-display text-lg font-bold text-white transition-colors ${
                         isActive(link.href)
                           ? 'border-secondary/40 bg-secondary/10'
-                          : 'border-white/15 bg-[#0f1f35] hover:bg-[#152a45]'
+                          : 'border-white/10 bg-ink-800 hover:bg-ink-700'
                       }`}
                     >
                       {link.name}
@@ -261,12 +259,12 @@ export default function Navbar() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="m-4 mt-3 rounded-xl border border-white/15 bg-[#0f1f35] p-5"
+              className="m-4 mt-3 rounded-2xl border border-white/10 bg-ink-800 p-5"
             >
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-white/40">Contatto rapido</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">Contatto rapido</p>
               <a
                 href={`tel:${siteConfig.contact.phone.link}`}
-                className="mt-3 flex items-center gap-3 text-lg font-black text-white"
+                className="mt-3 flex items-center gap-3 font-display text-lg font-bold text-white"
               >
                 <Phone size={18} className="text-secondary" />
                 {siteConfig.contact.phone.display}

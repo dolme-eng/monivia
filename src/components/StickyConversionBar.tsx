@@ -36,12 +36,12 @@ export default function StickyConversionBar() {
     >
       <div className="flex items-center justify-between gap-3 px-4 pt-3">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Rata stimata</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Rata stimata</p>
           <div className="flex items-baseline gap-1">
-            <p className="text-2xl font-black tabular-nums text-primary">
+            <p className="text-2xl font-bold tabular-nums text-primary">
               {Math.round(monthly).toLocaleString('it-IT')}
             </p>
-            <span className="text-sm font-black text-secondary">€/mese</span>
+            <span className="text-sm font-bold text-secondary">€/mese</span>
           </div>
         </div>
         <Link

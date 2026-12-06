@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Prestito personale per dipendenti pubblici e privati. Tasso fisso, rate fisse, approvazione rapida.',
   path: '/prestito-dipendenti',
   keywords: ['prestito dipendenti', 'prestito dipendenti pubblici', 'finanziamento stipendio'],
-  image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200',
+  image: '/assets/img_planning.webp',
 });
 
 const faqJsonLd = {

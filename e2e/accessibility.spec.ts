@@ -2,32 +2,40 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Accessibility', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+  });
   test('Homepage should have no accessibility violations', async ({ page }) => {
     await page.goto('/');
+    await page.waitForTimeout(750);
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 
   test('Contact page should have no accessibility violations', async ({ page }) => {
     await page.goto('/contatti');
+    await page.waitForTimeout(750);
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 
   test('Chi siamo page should have no accessibility violations', async ({ page }) => {
     await page.goto('/chi-siamo');
+    await page.waitForTimeout(750);
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 
   test('Prestito Personale page should have no accessibility violations', async ({ page }) => {
     await page.goto('/prestiti/personale');
+    await page.waitForTimeout(750);
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 
   test('Loan form should have no accessibility violations', async ({ page }) => {
     await page.goto('/#richiedi');
+    await page.waitForTimeout(750);
     const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScanResults.violations).toEqual([]);
   });
@@ -37,10 +45,10 @@ test.describe('Accessibility', () => {
     
     // Check form inputs have labels
     const nameInput = page.locator('input[name="nome"]');
-    await expect(nameInput).toHaveAttribute('aria-label');
-    
+    await expect(nameInput).toHaveAccessibleName(/nome/i);
+
     const emailInput = page.locator('input[name="email"]');
-    await expect(emailInput).toHaveAttribute('aria-label');
+    await expect(emailInput).toHaveAccessibleName(/email/i);
   });
 
   test('Navigation should be keyboard accessible', async ({ page }) => {
@@ -71,6 +79,7 @@ test.describe('Accessibility', () => {
 
   test('Color contrast should meet WCAG AA standards', async ({ page }) => {
     await page.goto('/');
+    await page.waitForTimeout(750);
     const accessibilityScanResults = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a']).analyze();
     
     // Filter for color contrast violations

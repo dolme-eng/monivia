@@ -50,14 +50,14 @@ export default function TrasparenzaClient() {
                     <a
                       href={doc.file}
                       download
-                      className="text-sm font-black uppercase text-secondary transition-colors hover:text-primary"
+                      className="text-sm font-bold uppercase text-secondary transition-colors hover:text-primary"
                     >
                       Scarica PDF
                     </a>
                   ) : (
                     <a
                       href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(`Richiesta documento: ${doc.title}`)}`}
-                      className="text-sm font-black uppercase text-secondary transition-colors hover:text-primary"
+                      className="text-sm font-bold uppercase text-secondary transition-colors hover:text-primary"
                     >
                       Richiedi documento
                     </a>
@@ -71,7 +71,7 @@ export default function TrasparenzaClient() {
             </p>
 
             <div className="mt-10 rounded-lg border border-secondary/20 bg-secondary/5 p-6 text-center sm:text-left">
-              <p className="text-lg font-black text-primary">Hai domande su condizioni o documenti?</p>
+              <p className="text-lg font-bold text-primary">Hai domande su condizioni o documenti?</p>
               <p className="mt-2 text-sm text-slate-600">Il nostro team è disponibile per chiarimenti.</p>
               <Link href="/contatti" className="btn-primary mt-5 inline-flex px-6 py-3.5">
                 Contattaci

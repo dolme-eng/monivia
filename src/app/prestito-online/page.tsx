@@ -7,7 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: 'Richiedi un prestito online in 5 minuti. Risposta entro 48 ore, tasso fisso dal 2%, nessuna spesa nascosta.',
   path: '/prestito-online',
   keywords: ['prestito online', 'prestito immediato', 'richiedere prestito online'],
-  image: 'https://images.unsplash.com/photo-1556742049-6726b3ff858f?w=1200',
+  image: '/assets/img_payment.webp',
 });
 
 const faqJsonLd = {

@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm, Controller, type Resolver } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from '@/lib/zod-resolver';
 import { ChevronLeft, ChevronRight, Send } from 'lucide-react';
 import {
   buildPrefillBanner,
@@ -45,19 +45,12 @@ interface FormValues {
 }
 
 const Label = ({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) => (
-  <label htmlFor={htmlFor} className="mb-2 block ml-1 text-[11px] font-black uppercase tracking-widest text-slate-500">
+  <label htmlFor={htmlFor} className="mb-2 block ml-1 text-[11px] font-bold uppercase tracking-widest text-slate-500">
     {children}
   </label>
 );
 
-function getInitialPrefillBanner() {
-  if (typeof window === 'undefined') return null;
-  const prefill = readLoanPrefill();
-  if (!prefill) return null;
-  const monthly =
-    prefill.monthlyEstimate ?? calculateLoan(prefill.importo, prefill.durata, prefill.insurance, loanProducts.personale.tan, loanProducts.personale.insuranceRate).monthly;
-  return buildPrefillBanner(prefill, monthly);
-}
+
 
 function applyPrefillValues(
   prefill: LoanPrefill,
@@ -80,14 +73,16 @@ export default function LoanForm() {
   const stepTitleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const prefill = readLoanPrefill();
-    if (prefill) {
+    const timer = window.setTimeout(() => {
+      const prefill = readLoanPrefill();
+      if (!prefill) return;
       const slug = isLoanSlug(pathname.split('/').pop() || '') ? (pathname.split('/').pop() as keyof typeof loanProducts) : 'personale';
       const product = loanProducts[slug];
       const monthly =
         prefill.monthlyEstimate ?? calculateLoan(prefill.importo, prefill.durata, prefill.insurance, product.tan, product.insuranceRate).monthly;
       setPrefillBanner(buildPrefillBanner(prefill, monthly));
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   const { register, handleSubmit, control, trigger, setValue, formState: { errors, isSubmitting } } = useForm<FormValues>({
@@ -131,7 +126,7 @@ export default function LoanForm() {
   };
 
   const validateAndNext = async (fields: string[]) => {
-    const isValid = await trigger(fields as any);
+    const isValid = await trigger(fields as Parameters<typeof trigger>[0]);
     if (isValid) {
       setCurrentStep((prev) => Math.min(prev + 1, 4));
       scrollToTop();
@@ -184,15 +179,15 @@ export default function LoanForm() {
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-        className="rounded-xl border border-slate-100 bg-white p-6 text-center sm:p-10"
-        style={{ boxShadow: 'var(--shadow-card)' }}
+        className="rounded-3xl border border-slate-200/70 bg-white p-6 text-center sm:p-10"
+        style={{ boxShadow: 'var(--shadow-premium)' }}
       >
         <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
           </svg>
         </div>
-        <h2 className="mb-3 text-2xl font-black text-primary sm:text-3xl">Richiesta ricevuta</h2>
+        <h2 className="mb-3 text-2xl font-bold text-primary sm:text-3xl">Richiesta ricevuta</h2>
         <p className="mx-auto mb-7 max-w-sm text-sm leading-relaxed text-slate-500">
           Grazie per aver scelto Monivia. La tua pratica <strong className="text-primary">#PD-{practiceId}</strong> è in fase di analisi.
           Ti contatteremo entro 48 ore lavorative.
@@ -204,13 +199,17 @@ export default function LoanForm() {
     );
   }
 
+  const submitForm: React.FormEventHandler<HTMLFormElement> = (event) => {
+    void handleSubmit(onSubmit)(event);
+  };
+
   /* ── Steps 1-4 ── */
   return (
     <div className="w-full scroll-mt-24" ref={formTopRef}>
       {/* Prefill banner */}
       {prefillBanner && (
-        <div className="mb-5 rounded-lg border border-secondary/25 bg-secondary/6 px-4 py-3.5">
-          <p className="text-[10px] font-black uppercase tracking-widest text-secondary">Dal simulatore</p>
+        <div className="mb-5 rounded-2xl border border-secondary/30 bg-secondary/8 px-4 py-3.5">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-secondary-text">Dal simulatore</p>
           <p className="mt-1 text-sm font-bold text-primary">
             Rata stimata{' '}
             <span className="text-secondary">{Math.round(prefillBanner.monthly).toLocaleString('it-IT')} €/mese</span>
@@ -226,15 +225,15 @@ export default function LoanForm() {
           <div key={step.id} className="flex flex-col items-center gap-2">
             <div
               aria-current={currentStep === step.id ? 'step' : undefined}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border-2 text-sm font-black transition-all duration-500 ${
+              className={`flex h-10 w-10 items-center justify-center rounded-full border-2 text-sm font-bold transition-all duration-500 ${
                 currentStep >= step.id
-                  ? 'border-secondary bg-secondary text-primary'
+                  ? 'border-secondary bg-secondary text-primary shadow-[0_6px_18px_-4px_rgba(0,212,255,0.6)]'
                   : 'border-slate-200 bg-white text-slate-400'
               }`}
             >
               {step.id}
             </div>
-            <span className={`text-[10px] font-black uppercase tracking-wider ${currentStep >= step.id ? 'text-secondary' : 'text-slate-400'}`}>
+            <span className={`text-[10px] font-bold uppercase tracking-wider ${currentStep >= step.id ? 'text-secondary-text' : 'text-slate-500'}`}>
               {step.title}
             </span>
           </div>
@@ -242,8 +241,8 @@ export default function LoanForm() {
       </div>
 
       {/* Form */}
-      <div className="overflow-hidden rounded-xl border border-slate-100 bg-white" style={{ boxShadow: 'var(--shadow-soft)' }}>
-        <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-7">
+      <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white" style={{ boxShadow: 'var(--shadow-card)' }}>
+        <form onSubmit={submitForm} className="p-5 sm:p-7">
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" {...register('website')} />
           <input type="hidden" {...register('sourcePage')} />
 
@@ -252,7 +251,7 @@ export default function LoanForm() {
             {currentStep === 1 && (
               <motion.div key="step1" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ type: 'spring', stiffness: 320, damping: 28 }} className="space-y-5">
                 <div className="mb-6">
-                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-black text-primary sm:text-2xl outline-none">Informazioni personali</h3>
+                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-bold text-primary sm:text-2xl outline-none">Informazioni personali</h3>
                   <p className="mt-1 text-sm text-slate-500">Inserisci i tuoi dati anagrafici corretti.</p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -289,7 +288,7 @@ export default function LoanForm() {
             {currentStep === 2 && (
               <motion.div key="step2" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ type: 'spring', stiffness: 320, damping: 28 }} className="space-y-5">
                 <div className="mb-6">
-                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-black text-primary sm:text-2xl outline-none">Importo e durata</h3>
+                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-bold text-primary sm:text-2xl outline-none">Importo e durata</h3>
                   <p className="mt-1 text-sm text-slate-500">Scegli quanto ti serve e in quanto tempo vuoi restituirlo.</p>
                 </div>
 
@@ -302,8 +301,8 @@ export default function LoanForm() {
                         <>
                           <div className="mb-4 flex items-baseline justify-between">
                             <div className="flex items-baseline gap-1">
-                              <span className="text-2xl font-black text-primary">€</span>
-                              <input id="loan-importo" type="number" min={5000} max={1000000} step={1000} aria-label="Importo prestito" aria-invalid={!!errors.importo} aria-describedby={errors.importo ? 'error-importo' : undefined} aria-valuetext={`${field.value.toLocaleString('it-IT')} euro`} value={field.value} onChange={(e) => { let v = Number(e.target.value); if (v > 1000000) v = 1000000; field.onChange(v); }} onBlur={() => { if (field.value < 5000) field.onChange(5000); field.onBlur(); }} className="w-24 sm:w-28 bg-transparent text-xl sm:text-2xl font-black text-primary outline-none border-b-2 border-slate-300 focus:border-secondary" />
+                              <span className="text-2xl font-bold text-primary">€</span>
+                              <input id="loan-importo" type="number" min={5000} max={1000000} step={1000} aria-label="Importo prestito" aria-invalid={!!errors.importo} aria-describedby={errors.importo ? 'error-importo' : undefined} value={field.value} onChange={(e) => { let v = Number(e.target.value); if (v > 1000000) v = 1000000; field.onChange(v); }} onBlur={() => { if (field.value < 5000) field.onChange(5000); field.onBlur(); }} className="w-24 sm:w-28 bg-transparent text-xl sm:text-2xl font-bold text-primary outline-none border-b-2 border-slate-300 focus:border-secondary" />
                             </div>
                             <div className="text-right text-[10px] font-bold uppercase tracking-wider text-slate-400">
                               <p>Min 5.000€</p><p>Max 1.000.000€</p>
@@ -326,7 +325,7 @@ export default function LoanForm() {
                         <>
                           <div className="mb-4 flex items-baseline justify-between">
                             <div className="flex items-baseline gap-2">
-                              <input id="loan-durata" type="number" min={12} max={360} step={6} aria-label="Durata prestito in mesi" aria-invalid={!!errors.durata} aria-describedby={errors.durata ? 'error-durata' : undefined} aria-valuetext={`${field.value} mesi`} value={field.value} onChange={(e) => { let v = Number(e.target.value); if (v > 360) v = 360; field.onChange(v); }} onBlur={() => { if (field.value < 12) field.onChange(12); field.onBlur(); }} className="w-16 sm:w-20 bg-transparent text-xl sm:text-2xl font-black text-primary outline-none border-b-2 border-slate-300 focus:border-secondary" />
+                              <input id="loan-durata" type="number" min={12} max={360} step={6} aria-label="Durata prestito in mesi" aria-invalid={!!errors.durata} aria-describedby={errors.durata ? 'error-durata' : undefined} value={field.value} onChange={(e) => { let v = Number(e.target.value); if (v > 360) v = 360; field.onChange(v); }} onBlur={() => { if (field.value < 12) field.onChange(12); field.onBlur(); }} className="w-16 sm:w-20 bg-transparent text-xl sm:text-2xl font-bold text-primary outline-none border-b-2 border-slate-300 focus:border-secondary" />
                               <span className="text-lg font-bold text-slate-500">mesi</span>
                             </div>
                             <div className="text-right text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -359,8 +358,8 @@ export default function LoanForm() {
             {currentStep === 3 && (
               <motion.div key="step3" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ type: 'spring', stiffness: 320, damping: 28 }} className="space-y-5">
                 <div className="mb-6">
-                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-black text-primary sm:text-2xl outline-none">Profilo lavorativo</h3>
-                  <p className="mt-1 text-sm text-slate-500">Ciserve capire meglio le tue esigenze.</p>
+                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-bold text-primary sm:text-2xl outline-none">Profilo lavorativo</h3>
+                  <p className="mt-1 text-sm text-slate-500">Ci serve capire meglio le tue esigenze.</p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -391,7 +390,7 @@ export default function LoanForm() {
             {currentStep === 4 && (
               <motion.div key="step4" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ type: 'spring', stiffness: 320, damping: 28 }} className="space-y-5">
                 <div className="mb-6">
-                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-black text-primary sm:text-2xl outline-none">Conferma e invia</h3>
+                  <h3 ref={stepTitleRef} tabIndex={-1} className="text-xl font-bold text-primary sm:text-2xl outline-none">Conferma e invia</h3>
                   <p className="mt-1 text-sm text-slate-500">Controlla i dati e autorizza l&apos;invio della richiesta.</p>
                 </div>
 
@@ -425,7 +424,7 @@ export default function LoanForm() {
           {/* Navigation */}
           <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-between">
             {currentStep > 1 ? (
-              <button type="button" onClick={prevStep} className="flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-xs font-black uppercase tracking-widest text-slate-400 transition-colors hover:bg-slate-50 hover:text-primary sm:justify-start">
+              <button type="button" onClick={prevStep} className="flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-xs font-bold uppercase tracking-widest text-slate-400 transition-colors hover:bg-slate-50 hover:text-primary sm:justify-start">
                 <ChevronLeft size={15} /> Indietro
               </button>
             ) : <div />}

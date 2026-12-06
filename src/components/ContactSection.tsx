@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useForm, type Resolver } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from '@/lib/zod-resolver';
 import TestimonialSlider from '@/components/Testimonials';
 import { siteConfig } from '@/config/site';
 import { fadeInUp } from '@/lib/motion';
@@ -18,7 +18,6 @@ export default function ContactSection() {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting }
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema) as Resolver<ContactFormValues>,
@@ -53,11 +52,13 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contatti" className="section-pad relative overflow-hidden bg-mesh-dark">
+    <section id="contatti" className="section-pad relative overflow-hidden bg-primary-deep">
+      <div className="aurora aurora-cyan left-[-10%] top-[20%] h-[420px] w-[420px] opacity-30" aria-hidden />
+      <div className="aurora aurora-indigo bottom-[-10%] right-[-5%] h-[380px] w-[380px] opacity-25" aria-hidden />
       <div className="site-container relative z-10">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start">
-          <motion.div {...fadeInUp} className="rounded-xl bg-white p-6 sm:p-8 lg:p-10" style={{ boxShadow: 'var(--shadow-card)' }}>
-            <h2 className="text-2xl font-black tracking-tight text-primary sm:text-3xl">Hai una domanda?</h2>
+          <motion.div {...fadeInUp} className="rounded-3xl bg-white p-6 sm:p-8 lg:p-10" style={{ boxShadow: 'var(--shadow-premium)' }}>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl">Hai una domanda?</h2>
             <p className="mb-7 mt-2 text-slate-500">La nostra squadra è a tua completa disposizione.</p>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -65,7 +66,7 @@ export default function ContactSection() {
               <input type="text" {...register('website')} tabIndex={-1} autoComplete="off" className="sr-only" aria-hidden="true" />
 
               <div>
-                <label htmlFor="contact-nome" className="mb-2 block text-xs font-black uppercase tracking-widest text-slate-500">Nome *</label>
+                <label htmlFor="contact-nome" className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Nome *</label>
                 <input
                   id="contact-nome"
                   {...register('nome')}
@@ -78,7 +79,7 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="mb-2 block text-xs font-black uppercase tracking-widest text-slate-500">Email *</label>
+                <label htmlFor="contact-email" className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Email *</label>
                 <input
                   id="contact-email"
                   type="email"
@@ -92,7 +93,7 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="contact-oggetto" className="mb-2 block text-xs font-black uppercase tracking-widest text-slate-500">Oggetto *</label>
+                <label htmlFor="contact-oggetto" className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Oggetto *</label>
                 <input
                   id="contact-oggetto"
                   {...register('oggetto')}
@@ -105,7 +106,7 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="mb-2 block text-xs font-black uppercase tracking-widest text-slate-500">Messaggio *</label>
+                <label htmlFor="contact-message" className="mb-2 block text-xs font-bold uppercase tracking-widest text-slate-500">Messaggio *</label>
                 <textarea
                   id="contact-message"
                   {...register('message')}
