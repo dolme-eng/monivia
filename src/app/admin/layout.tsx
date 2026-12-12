@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FileText, MessageSquare, Shield } from 'lucide-react';
+import { AdminHeaderActions } from './header-actions';
 
 export default function AdminLayout({
   children,
@@ -38,9 +39,7 @@ export default function AdminLayout({
               </Link>
             </nav>
           </div>
-          <Link href="/" className="text-xs font-bold text-slate-400 hover:text-slate-600">
-            Torna al sito
-          </Link>
+          <AdminHeaderActions />
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8">{children}</main>

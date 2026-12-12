@@ -50,8 +50,14 @@ export default async function middleware(req: NextRequest) {
 
   if (pathname.startsWith('/admin')) {
     const session = await getSession(req);
-    if (!session || session.role !== 'ADMIN') {
-      return NextResponse.redirect(new URL('/', req.url));
+    const onLoginPage = pathname === '/admin/login';
+    if (onLoginPage) {
+      // Already authenticated: keep the login page out of the way.
+      if (session?.role === 'ADMIN') {
+        return NextResponse.redirect(new URL('/admin', req.url));
+      }
+    } else if (!session || session.role !== 'ADMIN') {
+      return NextResponse.redirect(new URL('/admin/login', req.url));
     }
   }
 

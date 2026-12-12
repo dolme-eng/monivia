@@ -71,3 +71,25 @@ model AuditLog {
   @@index([entity, entityId])
   @@index([createdAt])
 }
+
+// The vitrine shares its Supabase database with the bank back-office
+// (monivia_banque), which owns the "User" table. This model declares only the
+// columns needed to authenticate the vitrine admin panel. Do NOT create or
+// migrate this table from the vitrine: it is managed by the bank app.
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id             String    @id
+  email          String    @unique
+  hashedPassword String?
+  nome           String
+  cognome        String
+  role           UserRole  @default(USER)
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime
+}
