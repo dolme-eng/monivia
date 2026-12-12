@@ -376,7 +376,7 @@ export default function LoanCalculatorFull() {
         <p className="font-bold">Nota</p>
         <p className="mt-1">
           I risultati sono indicativi e soggetti a valutazione del merito creditizio.
-          Il TAEG indicativo include stima dei costi accessori (spese istruttoria, assicurazione).
+          Il TAEG indicativo include l&apos;assicurazione facoltativa (calcolata sulla quota originaria); eventuali spese di istruttoria non sono incluse.
           Il TAEG è un tasso effettivo che include interessi, spese accessorie e costi del servizio di intermediazione creditizia.
         </p>
       </div>

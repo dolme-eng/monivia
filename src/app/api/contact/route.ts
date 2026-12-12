@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Dati non validi' }, { status: 400 });
     }
 
-    const honeypot = normalizeText((body as Record<string, unknown>).website);
+    const honeypot = (body as Record<string, unknown>).website;
     const guard = await guardSubmission(request, { kind: 'contact', honeypot });
     if (!guard.allowed) {
       return guard.silent

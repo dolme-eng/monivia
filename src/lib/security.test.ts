@@ -20,7 +20,6 @@ import { NextResponse } from 'next/server';
 describe('Security Guard', () => {
   beforeEach(() => {
     kvStore.clear();
-    (globalThis as Record<string, unknown>).rateBuckets = new Map();
   });
 
   it('blocks submissions with honeypot field filled', async () => {

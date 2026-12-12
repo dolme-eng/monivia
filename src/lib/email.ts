@@ -18,12 +18,17 @@ const createTransporter = () => {
     return null;
   }
 
+  const port = Number(process.env.SMTP_PORT) || 465;
   return nodemailer.createTransport({
     host,
-    port: Number(process.env.SMTP_PORT) || 465,
-    secure: true,
+    port,
+    // Port 465 = implicit TLS; anything else (587/25) uses STARTTLS.
+    secure: port === 465,
     auth: { user, pass },
     tls: { rejectUnauthorized: true },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   });
 };
 
@@ -58,8 +63,7 @@ export const sendEmail = async (payload: EmailPayload): Promise<{ success: boole
       replyTo: payload.replyTo,
       messageId: generateMessageId(domain),
       headers: {
-        'List-Unsubscribe': `<mailto:${siteConfig.contact.email}?subject=Disiscrizione>`,
-        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        // Transactional mail: no List-Unsubscribe (reserved for marketing/bulk).
         'X-Mailer': 'Monivia-Mail/1.0',
       },
     });

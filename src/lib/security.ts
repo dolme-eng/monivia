@@ -6,10 +6,19 @@ type SubmissionKind = 'contact' | 'loan';
 
 type GuardOptions = {
   kind: SubmissionKind;
-  honeypot?: string;
+  /** Raw honeypot field from the request body — string or any JSON value. */
+  honeypot?: unknown;
   limit?: number;
   windowMs?: number;
 };
+
+function honeypotTriggered(honeypot: unknown): boolean {
+  if (honeypot == null) return false;
+  // A bot that submits a non-empty non-string (number, object, array) filled
+  // the hidden field too.
+  if (typeof honeypot !== 'string') return true;
+  return honeypot.trim().length > 0;
+}
 
 type GuardResult =
   | { allowed: true }
@@ -114,9 +123,9 @@ async function isRateLimited(request: Request, kind: SubmissionKind, limit: numb
 }
 
 export async function guardSubmission(request: Request, options: GuardOptions): Promise<GuardResult> {
-  const { kind, honeypot = '', limit = limitConfig[kind].limit, windowMs = limitConfig[kind].windowMs } = options;
+  const { kind, honeypot, limit = limitConfig[kind].limit, windowMs = limitConfig[kind].windowMs } = options;
 
-  if (honeypot.trim().length > 0) {
+  if (honeypotTriggered(honeypot)) {
     return { allowed: false, silent: true };
   }
 

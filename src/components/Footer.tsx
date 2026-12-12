@@ -246,7 +246,7 @@ export default function Footer() {
 						costi si rimanda ai fogli informativi disponibili in filiale e su questo
 						sito. Il credito è soggetto all&apos;approvazione del finanziatore. Esempio
 						rappresentativo: importo 10.000€, durata 60 mesi, TAN fisso 2%, TAEG indicativo
-						2,73%, assicurazione inclusa, rata mensile 180,28€, totale dovuto 10.816,66€.
+						3,18%, assicurazione inclusa, rata mensile 180,28€, totale dovuto 10.816,66€.
 					</p>
 				</div>
 			</div>

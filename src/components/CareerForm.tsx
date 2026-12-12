@@ -28,7 +28,7 @@ export default function CareerForm() {
     formState: { errors, isSubmitting },
   } = useForm<CareerFormValues>({
     resolver: zodResolver(careerSchema) as Resolver<CareerFormValues>,
-    defaultValues: { nome: '', email: '', message: '' },
+    defaultValues: { nome: '', email: '', message: '', website: '' },
   });
 
   const onSubmit = async (data: CareerFormValues) => {
@@ -45,7 +45,7 @@ export default function CareerForm() {
           oggetto: 'Candidatura spontanea',
           message: `Candidatura da ${pathname || '/lavora-con-noi'}\n\n${data.message}`,
           sourcePage: pathname || '/lavora-con-noi',
-          website: '',
+          website: data.website ?? '',
         }),
       });
       const result = await response.json().catch(() => null);

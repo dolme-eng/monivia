@@ -6,6 +6,9 @@ export const contactSchema = z.object({
   oggetto: z.string().trim().min(2, 'L\'oggetto deve contenere almeno 2 caratteri').max(120),
   message: z.string().trim().min(10, 'Il messaggio deve contenere almeno 10 caratteri').max(4000),
   sourcePage: z.string().trim().max(200).optional().default('/contatti'),
+  // Honeypot anti-spam: must survive client-side parsing so bots that fill the
+  // hidden field are caught server-side.
+  website: z.string().max(200).optional(),
 });
 
 export const careerSchema = z.object({

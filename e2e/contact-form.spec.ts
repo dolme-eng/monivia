@@ -23,9 +23,9 @@ test.describe('Contact Form', () => {
   test('should validate required fields', async ({ page }) => {
     await page.click('button[type="submit"]');
     
-    // Check for validation errors
-    const errorMessages = page.locator('text=required');
-    await expect(errorMessages).toBeVisible();
+    // Validation messages are Italian (see contactSchema in src/lib/validations.ts)
+    const errorMessage = page.locator('#error-page-nome');
+    await expect(errorMessage).toBeVisible();
   });
 
   test('should allow filling contact form', async ({ page }) => {

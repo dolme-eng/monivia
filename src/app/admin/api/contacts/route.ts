@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { parsePagination } from '@/lib/pagination';
 
 export async function GET(req: NextRequest) {
   const admin = await requireAdmin(req);
@@ -8,23 +9,26 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Non autorizzato' }, { status: 401 });
   }
 
-  const { searchParams } = new URL(req.url);
-  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-  const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '20', 10)));
-  const skip = (page - 1) * limit;
+  try {
+    const { searchParams } = new URL(req.url);
+    const { page, limit, skip } = parsePagination(searchParams);
 
-  const [applications, total] = await Promise.all([
-    prisma.contactMessage.findMany({
-      orderBy: { createdAt: 'desc' },
-      skip,
-      take: limit,
-    }),
-    prisma.contactMessage.count(),
-  ]);
+    const [messages, total] = await Promise.all([
+      prisma.contactMessage.findMany({
+        orderBy: { createdAt: 'desc' },
+        skip,
+        take: limit,
+      }),
+      prisma.contactMessage.count(),
+    ]);
 
-  return NextResponse.json({
-    success: true,
-    messages: applications,
-    pagination: { page, limit, total, pages: Math.ceil(total / limit) },
-  });
+    return NextResponse.json({
+      success: true,
+      messages,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    console.error('Admin contacts list error:', error);
+    return NextResponse.json({ error: 'Errore interno' }, { status: 500 });
+  }
 }

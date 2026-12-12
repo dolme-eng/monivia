@@ -15,7 +15,7 @@ describe('Loan Prefill', () => {
     }
   });
 
-  it('saves loan prefill data to localStorage', () => {
+  it('saves loan prefill data to sessionStorage', () => {
     const data = {
       importo: 50000,
       durata: 48,

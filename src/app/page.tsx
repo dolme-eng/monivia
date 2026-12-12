@@ -36,7 +36,7 @@ export default function Home() {
                 name: 'Quanto costa un prestito con Monivia?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Il TAN parte dal 1,8% fisso. Non ci sono spese nascoste: il costo totale è indicato chiaramente prima della firma. Esempio: 10.000€ in 60 mesi, TAN 2%, TAEG indicativo 2,73%, assicurazione inclusa, rata mensile 180,28€, totale 10.816,66€.',
+                  text: 'Il TAN parte dal 1,8% fisso. Non ci sono spese nascoste: il costo totale è indicato chiaramente prima della firma. Esempio: 10.000€ in 60 mesi, TAN 2%, TAEG indicativo 3,18%, assicurazione inclusa, rata mensile 180,28€, totale 10.816,66€.',
                 },
               },
               {

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "live-audit.js",
     "scripts/**/*.js",
+    "*.tmp.cjs",
+    "*.tmp.mjs",
     "playwright-report/**",
     "test-results/**",
   ]),

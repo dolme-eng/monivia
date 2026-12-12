@@ -502,17 +502,17 @@ export const blogArticles: BlogArticle[] = [
         <li>TAN: 2,0%</li>
         <li>Spese istruttoria: 0€</li>
         <li>Assicurazione: 0€</li>
-        <li><strong>TAEG: 2,0%</strong> (stesso del TAN perché non ci sono costi aggiuntivi)</li>
+        <li><strong>TAEG: 2,02%</strong> (tasso effettivo annuo del TAN, senza costi aggiuntivi)</li>
       </ul>
       <p>Stesso prestito con 200€ di spese di istruttoria:</p>
       <ul>
         <li>TAN: 2,0%</li>
         <li>Spese istruttoria: 200€</li>
-        <li><strong>TAEG: ~3,8%</strong> (più alto perché include le spese)</li>
+        <li><strong>TAEG: ~2,85%</strong> (più alto perché include le spese)</li>
       </ul>
 
       <h2>Il consiglio di Monivia</h2>
-      <p>Confronta sempre il TAEG, mai solo il TAN. Con Monivia il TAEG è uguale al TAN perché non ci sono spese di istruttoria nascoste. È la trasparenza che ti meriti.</p>
+      <p>Confronta sempre il TAEG, mai solo il TAN. Con Monivia non ci sono spese di istruttoria nascoste: il TAEG è il tasso effettivo del TAN (circa 2,02% su un TAN del 2,0%), maggiorato solo di eventuali assicurazioni facoltative scelte dal cliente. È la trasparenza che ti meriti.</p>
     `,
   },
   {

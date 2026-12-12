@@ -9,7 +9,8 @@ export function escapeHtml(value: string) {
 
 export function normalizeText(value: unknown) {
   if (typeof value !== 'string') return '';
-  return value.trim().replace(/\s+/g, ' ');
+  // Collapse spaces/tabs but keep newlines — multi-line messages stay readable.
+  return value.trim().replace(/[^\S\n]+/g, ' ').replace(/\n{3,}/g, '\n\n');
 }
 
 export function formatEuro(value: number, maximumFractionDigits = 0) {

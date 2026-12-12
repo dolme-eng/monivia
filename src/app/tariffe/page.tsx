@@ -111,47 +111,42 @@ export default function TariffePage() {
               {
                 '@type': 'Offer',
                 name: 'Prestito Personale',
-                price: '2.0%',
-                priceCurrency: 'EUR',
+                priceSpecification: { '@type': 'QuantitativeValue', value: 2.0, unitText: 'TAN %' },
                 description: 'TAN fisso dal 2,0%, importi da 5.000€ a 100.000€, durata 12-120 mesi',
                 availability: 'https://schema.org/InStock',
-                url: 'https://www.monivia.it/prestiti/prestito-personale',
+                url: 'https://www.monivia.it/prestiti/personale',
               },
               {
                 '@type': 'Offer',
                 name: 'Prestito Auto',
-                price: '1.8%',
-                priceCurrency: 'EUR',
+                priceSpecification: { '@type': 'QuantitativeValue', value: 1.8, unitText: 'TAN %' },
                 description: 'TAN fisso dal 1,8%, importi fino a 50.000€, durata fino a 84 mesi',
                 availability: 'https://schema.org/InStock',
-                url: 'https://www.monivia.it/prestiti/prestito-auto',
+                url: 'https://www.monivia.it/prestiti/auto',
               },
               {
                 '@type': 'Offer',
                 name: 'Prestito Immobiliare',
-                price: '2.5%',
-                priceCurrency: 'EUR',
+                priceSpecification: { '@type': 'QuantitativeValue', value: 2.5, unitText: 'TAN %' },
                 description: 'TAN fisso dal 2,5%, per ristrutturazioni e acquisti immobiliari',
                 availability: 'https://schema.org/InStock',
-                url: 'https://www.monivia.it/prestiti/prestito-immobiliare',
+                url: 'https://www.monivia.it/prestiti/immobiliare',
               },
               {
                 '@type': 'Offer',
                 name: 'Consolidamento Debiti',
-                price: '2.2%',
-                priceCurrency: 'EUR',
+                priceSpecification: { '@type': 'QuantitativeValue', value: 2.2, unitText: 'TAN %' },
                 description: 'TAN fisso dal 2,2%, unisci tutti i prestiti in un\'unica rata',
                 availability: 'https://schema.org/InStock',
-                url: 'https://www.monivia.it/prestiti/consolidamento-debiti',
+                url: 'https://www.monivia.it/prestiti/consolidamento',
               },
               {
                 '@type': 'Offer',
                 name: 'Prestito Aziendale',
-                price: '3.0%',
-                priceCurrency: 'EUR',
+                priceSpecification: { '@type': 'QuantitativeValue', value: 3.0, unitText: 'TAN %' },
                 description: 'TAN fisso dal 3,0%, per la crescita della tua impresa',
                 availability: 'https://schema.org/InStock',
-                url: 'https://www.monivia.it/prestiti/prestito-aziendale',
+                url: 'https://www.monivia.it/prestiti/business',
               },
             ],
           }),
@@ -213,7 +208,7 @@ export default function TariffePage() {
                     </div>
                     <div>
                       <p className="text-xs text-slate-400">TAEG indicativo</p>
-                      <p className="text-sm font-bold text-secondary">{((p.tan + 0.003) * 100).toFixed(1)}%</p>
+                      <p className="text-sm font-bold text-secondary">{(ex.taeg * 100).toFixed(2)}%</p>
                     </div>
                   </div>
                   <Link href={`/prestiti/${slug}`} className="btn-cyan mt-4 flex w-full items-center justify-center gap-1">
@@ -236,7 +231,7 @@ export default function TariffePage() {
                 <p className="font-bold">Note importanti</p>
                 <ul className="mt-2 list-disc space-y-1 pl-4">
                   <li>I tassi indicati sono i TAN minimi applicabili. Il tasso effettivo dipende dalla valutazione del merito creditizio.</li>
-                  <li>Il TAEG indicativo include una stima dei costi accessori (spese di istruttoria, assicurazione opzionale).</li>
+                  <li>Il TAEG indicativo include l&apos;assicurazione facoltativa (calcolata sulla quota originaria); eventuali spese di istruttoria non sono incluse.</li>
                   <li>Le rate di esempio sono calcolate su 30.000€ con assicurazione inclusa.</li>
                   <li>Il TAEG è un tasso effettivo che include interessi, spese accessorie e costi del servizio di intermediazione creditizia.</li>
                 </ul>

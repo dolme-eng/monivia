@@ -30,7 +30,11 @@ export function verifyCsrfToken(token: string | null | undefined): boolean {
     const timestamp = Number(timestampStr);
     if (isNaN(timestamp)) return false;
 
-    if (Date.now() - timestamp > CSRF_TTL_MS) return false;
+    // Reject tokens from the future (beyond 5 min of clock skew) and tokens
+    // older than the TTL. Previously a future-dated token was valid forever.
+    const now = Date.now();
+    if (timestamp > now + 5 * 60 * 1000) return false;
+    if (now - timestamp > CSRF_TTL_MS) return false;
 
     const payload = `${timestamp}:${nonce}`;
     const expected = createHmac('sha256', secret).update(payload).digest('hex');

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
+import { z, ZodError } from 'zod';
 import { requireAdmin } from '@/lib/auth';
 import { verifyCsrfToken } from '@/lib/csrf';
 
@@ -34,9 +34,15 @@ export async function PATCH(
     }
 
     const updateData: Record<string, unknown> = { ...data };
-    if (data.status && data.status !== 'PENDING') {
-      updateData.reviewedAt = new Date();
-      updateData.reviewedBy = admin.email || admin.userId || 'Admin';
+    if (data.status) {
+      if (data.status === 'PENDING') {
+        // Re-opened: clear review metadata so the record doesn't look handled.
+        updateData.reviewedAt = null;
+        updateData.reviewedBy = null;
+      } else {
+        updateData.reviewedAt = new Date();
+        updateData.reviewedBy = admin.email || admin.userId || 'Admin';
+      }
     }
 
     const adminEmail = admin.email || admin.userId || 'Admin';
@@ -56,6 +62,9 @@ export async function PATCH(
 
     return NextResponse.json({ success: true, application });
   } catch (error) {
+    if (error instanceof ZodError) {
+      return NextResponse.json({ success: false, error: 'Dati non validi' }, { status: 400 });
+    }
     console.error('Admin loan update error:', error);
     return NextResponse.json({ success: false, error: 'Errore interno' }, { status: 500 });
   }

@@ -16,27 +16,32 @@ export async function DELETE(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: 'CSRF non valido' }, { status: 403 });
   }
 
-  const { id } = await params;
+  try {
+    const { id } = await params;
 
-  const existing = await prisma.contactMessage.findUnique({ where: { id } });
-  if (!existing) {
-    return NextResponse.json({ error: 'Messaggio non trovato' }, { status: 404 });
+    const existing = await prisma.contactMessage.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: 'Messaggio non trovato' }, { status: 404 });
+    }
+
+    const adminEmail = admin.email || admin.userId || 'Admin';
+
+    await prisma.$transaction([
+      prisma.auditLog.create({
+        data: {
+          entity: 'ContactMessage',
+          entityId: id,
+          action: `DELETE:${existing.oggetto}`,
+          details: `Eliminato messaggio "${existing.oggetto}" da ${existing.nome} (${existing.email})`,
+          adminEmail,
+        },
+      }),
+      prisma.contactMessage.delete({ where: { id } }),
+    ]);
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error('Admin contact delete error:', error);
+    return NextResponse.json({ error: 'Errore interno' }, { status: 500 });
   }
-
-  const adminEmail = admin.email || admin.userId || 'Admin';
-
-  await prisma.$transaction([
-    prisma.auditLog.create({
-      data: {
-        entity: 'ContactMessage',
-        entityId: id,
-        action: `DELETE:${existing.oggetto}`,
-        details: `Eliminato messaggio "${existing.oggetto}" da ${existing.nome} (${existing.email})`,
-        adminEmail,
-      },
-    }),
-    prisma.contactMessage.delete({ where: { id } }),
-  ]);
-
-  return NextResponse.json({ success: true });
 }
