@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
+import { isUnknownContentPath } from '@/lib/content-paths';
+
+// Route used to serve a real 404 status. The app has no `/404` route: the
+// request is therefore handled by the framework's "route not found" path,
+// which renders `app/not-found.tsx` with the HTTP status 404.
+const NOT_FOUND_ROUTE = '/404';
 
 const AUTH_SECRET = process.env.AUTH_SECRET;
 if (!AUTH_SECRET) {
@@ -67,9 +73,18 @@ export default async function middleware(req: NextRequest) {
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set('x-nonce', nonce);
 
-  const response = NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+  // An unknown slug must answer with a real 404 status. The content routes
+  // are rendered dynamically, so `notFound()` inside the page would be
+  // streamed with an HTTP 200 (soft 404). Rewriting to the 404 route lets
+  // Next.js render the not-found page and set the status before flushing.
+  const response = isUnknownContentPath(pathname)
+    ? NextResponse.rewrite(new URL(NOT_FOUND_ROUTE, req.url), {
+        request: { headers: requestHeaders },
+        status: 404,
+      })
+    : NextResponse.next({
+        request: { headers: requestHeaders },
+      });
 
   response.headers.set('Content-Security-Policy', csp);
 
