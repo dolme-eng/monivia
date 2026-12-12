@@ -26,6 +26,20 @@ describe('loanProducts', () => {
       expect(product.tan).toBeLessThanOrEqual(0.05);
     });
   });
+
+  it('rejects inherited object keys as loan slugs', () => {
+    // `value in loanProducts` also accepts Object.prototype members, which
+    // produced indexable "undefined | Monivia" pages for /prestiti/toString.
+    for (const inherited of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf']) {
+      expect(isLoanSlug(inherited)).toBe(false);
+    }
+  });
+
+  it('accepts every declared slug', () => {
+    for (const slug of loanSlugs) {
+      expect(isLoanSlug(slug)).toBe(true);
+    }
+  });
 });
 
 describe('loanSlugs', () => {
