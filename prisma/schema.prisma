@@ -55,6 +55,9 @@ model ContactMessage {
   @@index([email])
 }
 
+// NOTE: the bank back-office (monivia_banque) already owns a different
+// "AuditLog" table (actorId/before/after) in the same shared database.
+// Map this model to its own table to avoid a collision.
 model AuditLog {
   id         String   @id @default(uuid())
   entity     String
@@ -64,6 +67,7 @@ model AuditLog {
   adminEmail String
   createdAt  DateTime @default(now())
 
+  @@map("VitrineAuditLog")
   @@index([entity, entityId])
   @@index([createdAt])
 }
