@@ -6,8 +6,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    // All assets are served locally (public/assets). Add remote patterns here if external images are ever needed.
+    // Serve images locally from public/assets only. Cap generated widths at
+    // 1920px: larger variants cost CPU/bandwidth for no visible gain.
     remotePatterns: [],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
   },
   async headers() {
     return [
