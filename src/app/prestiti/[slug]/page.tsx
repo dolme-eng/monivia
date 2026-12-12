@@ -1,7 +1,13 @@
 import { buildPageMetadata } from '@/lib/seo';
 import { isLoanSlug, loanProducts } from '@/config/loans';
+import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PrestitoDettaglioClient from './client';
+
+// Only the five real products exist. Without this, an unknown slug is
+// rendered as a soft 404 (HTTP 200 + "Prestito | Monivia"), which pollutes
+// the index with pages that carry no content.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.keys(loanProducts).map((slug) => ({ slug }));
@@ -30,17 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PrestitoDettaglio({ params }: Props) {
   const { slug } = await params;
-  const product = isLoanSlug(slug) ? loanProducts[slug] : null;
+  // The 404 must be raised on the server: a client-side notFound() runs after
+  // the shell was streamed, so the response status is already committed to 200.
+  if (!isLoanSlug(slug)) notFound();
+  const product = loanProducts[slug];
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.monivia.it' },
-      { '@type': 'ListItem', position: 2, name: 'Prestiti', item: 'https://www.monivia.it/prestiti' },
-      ...(product
-        ? [{ '@type': 'ListItem', position: 3, name: product.shortTitle, item: `https://www.monivia.it/prestiti/${slug}` }]
-        : []),
+      { '@type': 'ListItem', position: 2, name: 'Prestiti', item: 'https://www.monivia.it/#prestiti' },
+      { '@type': 'ListItem', position: 3, name: product.shortTitle, item: `https://www.monivia.it/prestiti/${slug}` },
     ],
   };
 

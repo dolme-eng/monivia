@@ -9,6 +9,10 @@ import BlogShareButtons from '@/components/BlogShareButtons';
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Only the published articles exist. Without this an unknown slug is served
+// as HTTP 200 with a "not found" body, which search engines index.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return blogArticles.map((a) => ({ slug: a.slug }));
 }

@@ -10,6 +10,10 @@ import Footer from '@/components/Footer';
 
 type Props = { params: Promise<{ category: string }> };
 
+// Only the six real categories exist. Without this an unknown category is
+// served as HTTP 200 with a "not found" body, which search engines index.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return BLOG_CATEGORIES.map((category) => ({
     category: category.toLowerCase(),

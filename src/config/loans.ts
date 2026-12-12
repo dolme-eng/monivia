@@ -86,7 +86,10 @@ export const loanProducts: Record<LoanSlug, LoanProduct> = {
 export const loanSlugs = Object.keys(loanProducts) as LoanSlug[];
 
 export function isLoanSlug(value: string): value is LoanSlug {
-  return value in loanProducts;
+  // `value in loanProducts` also accepts inherited Object.prototype members
+  // ('toString', 'constructor', ...) which produced indexable pages with
+  // undefined titles. Only the declared slugs are valid.
+  return loanSlugs.includes(value as LoanSlug);
 }
 
 export const transparencyDocuments = [

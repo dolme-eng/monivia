@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import PageHeroSplit from '@/components/PageHeroSplit';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeInUp } from '@/lib/motion';
@@ -20,8 +20,6 @@ import {
   Handshake,
   Calendar,
 } from 'lucide-react';
-
-const PageHeroSplit = dynamic(() => import('@/components/PageHeroSplit'), { ssr: false });
 
 const stats = [
   { value: '38.000+', label: 'Pratiche finanziate', Icon: TrendingUp },
