@@ -1,4 +1,4 @@
-﻿import type { NextConfig } from "next";
+import type { NextConfig } from "next";
 
 // NOTE: CSP is now set dynamically in src/middleware.ts with per-request nonces.
 // Other security headers that do NOT need per-request values stay here.

@@ -1,4 +1,4 @@
-﻿const https = require('https');
+const https = require('https');
 
 const BANCA_BASE = 'https://banca.monivia.it';
 const WWW_BASE = 'https://www.monivia.it';
