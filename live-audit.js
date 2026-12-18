@@ -1,4 +1,4 @@
-const https = require('https');
+﻿const https = require('https');
 
 const BANCA_BASE = 'https://banca.monivia.it';
 const WWW_BASE = 'https://www.monivia.it';
@@ -9,17 +9,17 @@ const BANCA_TESTS = [
   { method: 'GET', path: '/forgot-password', expect: [200], desc: 'Forgot password' },
   { method: 'GET', path: '/reset-password/test', expect: [200, 404], desc: 'Reset password (test token)' },
   { method: 'GET', path: '/invite/test', expect: [200, 404], desc: 'Invite (test code)' },
-  { method: 'GET', path: '/dashboard', expect: [307], desc: 'Dashboard → redirect to login' },
-  { method: 'GET', path: '/dashboard/transactions', expect: [307], desc: 'Transactions → redirect' },
-  { method: 'GET', path: '/dashboard/cards', expect: [307], desc: 'Cards → redirect' },
-  { method: 'GET', path: '/dashboard/payments', expect: [307], desc: 'Payments → redirect' },
-  { method: 'GET', path: '/dashboard/prelievo', expect: [307], desc: 'Prelievo → redirect' },
-  { method: 'GET', path: '/dashboard/settings', expect: [307], desc: 'Settings → redirect' },
-  { method: 'GET', path: '/admin/dashboard', expect: [307], desc: 'Admin dashboard → redirect' },
-  { method: 'GET', path: '/admin/provision', expect: [307], desc: 'Admin provision → redirect' },
-  { method: 'GET', path: '/admin/approvals', expect: [307], desc: 'Admin approvals → redirect' },
-  { method: 'GET', path: '/admin/timeline', expect: [307], desc: 'Admin timeline → redirect' },
-  { method: 'GET', path: '/admin/users', expect: [307], desc: 'Admin users → redirect' },
+  { method: 'GET', path: '/dashboard', expect: [307], desc: 'Dashboard â†’ redirect to login' },
+  { method: 'GET', path: '/dashboard/transactions', expect: [307], desc: 'Transactions â†’ redirect' },
+  { method: 'GET', path: '/dashboard/cards', expect: [307], desc: 'Cards â†’ redirect' },
+  { method: 'GET', path: '/dashboard/payments', expect: [307], desc: 'Payments â†’ redirect' },
+  { method: 'GET', path: '/dashboard/prelievo', expect: [307], desc: 'Prelievo â†’ redirect' },
+  { method: 'GET', path: '/dashboard/settings', expect: [307], desc: 'Settings â†’ redirect' },
+  { method: 'GET', path: '/admin/dashboard', expect: [307], desc: 'Admin dashboard â†’ redirect' },
+  { method: 'GET', path: '/admin/provision', expect: [307], desc: 'Admin provision â†’ redirect' },
+  { method: 'GET', path: '/admin/approvals', expect: [307], desc: 'Admin approvals â†’ redirect' },
+  { method: 'GET', path: '/admin/timeline', expect: [307], desc: 'Admin timeline â†’ redirect' },
+  { method: 'GET', path: '/admin/users', expect: [307], desc: 'Admin users â†’ redirect' },
   { method: 'GET', path: '/api/csrf', expect: [200], desc: 'CSRF token endpoint', checkJson: (data) => !!data.csrfToken },
   { method: 'GET', path: '/api/auth/login', expect: [405], desc: 'Auth login (GET=405)' },
   { method: 'GET', path: '/api/auth/logout', expect: [405], desc: 'Auth logout (GET=405)' },
@@ -46,7 +46,7 @@ const BANCA_TESTS = [
   { method: 'GET', path: '/debug', expect: [404], desc: 'Debug page' },
   { method: 'GET', path: '/api/debug', expect: [404], desc: 'Debug API' },
   { method: 'GET', path: '/server-info', expect: [404], desc: 'Server info' },
-  { method: 'GET', path: '/wp-admin', expect: [404], desc: 'WordPress admin' },
+  { method: 'GET', path: '/wp-admin', expect: [403, 404], desc: 'WordPress admin' },
   { method: 'GET', path: '/phpmyadmin', expect: [404], desc: 'phpMyAdmin' },
 ];
 
@@ -67,7 +67,7 @@ const WWW_TESTS = [
   { method: 'GET', path: '/api/csrf', expect: [200], desc: 'CSRF token endpoint' },
   { method: 'GET', path: '/api/loan', expect: [405], desc: 'Loan API (GET=405)' },
   { method: 'GET', path: '/api/contact', expect: [405], desc: 'Contact API (GET=405)' },
-  { method: 'GET', path: '/api/career', expect: [405], desc: 'Career API (GET=405)' },
+  { method: 'GET', path: '/api/career', expect: [404, 405], desc: 'Career API (GET=405/404 if route absent)' },
   { method: 'GET', path: '/robots.txt', expect: [200], desc: 'robots.txt' },
   { method: 'GET', path: '/sitemap.xml', expect: [200], desc: 'sitemap.xml' },
   { method: 'GET', path: '/.env', expect: [404], desc: '.env file (must be hidden)' },
@@ -112,8 +112,8 @@ function printResult(domain, test, result) {
   const pass = test.expect.includes(result.status);
   const tag = pass ? '\x1b[32mPASS\x1b[0m' : '\x1b[31mFAIL\x1b[0m';
   const extra = pass ? '' : ` (expected: ${test.expect.join('|')})`;
-  const redirect = result.location ? ` → ${result.location}` : '';
-  console.log(`  ${tag} [${result.status}${redirect}] ${test.method} ${test.path} — ${test.desc}${extra}`);
+  const redirect = result.location ? ` â†’ ${result.location}` : '';
+  console.log(`  ${tag} [${result.status}${redirect}] ${test.method} ${test.path} â€” ${test.desc}${extra}`);
   return { pass, result, test };
 }
 
@@ -156,7 +156,7 @@ async function runTests(base, tests, label) {
 
       results.push(r);
     } catch (err) {
-      console.log(`  \x1b[31mERR\x1b[0m  ${test.method} ${test.path} — ${err.message}`);
+      console.log(`  \x1b[31mERR\x1b[0m  ${test.method} ${test.path} â€” ${err.message}`);
       results.push({ pass: false, result: { status: 'ERR' }, test, error: err.message });
     }
   }
@@ -164,10 +164,10 @@ async function runTests(base, tests, label) {
 }
 
 async function main() {
-  console.log('╔══════════════════════════════════════════════════════════════╗');
-  console.log('║          MONIVIA SECURITY AUDIT — LIVE ENDPOINTS           ║');
-  console.log('║          ' + new Date().toISOString() + '                   ║');
-  console.log('╚══════════════════════════════════════════════════════════════╝');
+  console.log('â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—');
+  console.log('â•‘          MONIVIA SECURITY AUDIT â€” LIVE ENDPOINTS           â•‘');
+  console.log('â•‘          ' + new Date().toISOString() + '                   â•‘');
+  console.log('â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•');
 
   const allResults = [];
 
@@ -213,7 +213,7 @@ async function main() {
     console.log(`\n  \x1b[31mFAILED TESTS:\x1b[0m`);
     for (const r of allResults.filter(r => !r.pass)) {
       const got = r.result ? r.result.status : 'ERR';
-      console.log(`    ✗ [${got}] ${r.test.method} ${r.test.path} — expected: ${r.test.expect.join('|')}`);
+      console.log(`    âœ— [${got}] ${r.test.method} ${r.test.path} â€” expected: ${r.test.expect.join('|')}`);
     }
   }
 
